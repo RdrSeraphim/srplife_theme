@@ -4,6 +4,24 @@ All notable changes to this project will be documented in this file.
 
 This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [4.3.0](https://gitlab.com/kerygmadigital/BibleBot/BibleBot/compare/v4.2.2..v4.3.0) - 2026-12-21
+
+### 🚀 Features
+
+- Switch font to Ioskeley Mono ([7e7f2cb](https://gitlab.com/kerygmadigital/BibleBot/BibleBot/-/commit/7e7f2cba97d4c55c7915d7e5e6bdc93bcd0e70e2))
+
+## [4.2.2](https://gitlab.com/kerygmadigital/BibleBot/BibleBot/compare/v4.2.1..v4.2.2) - 2026-11-29
+
+### 🚀 Features
+
+- Add cc-by 88x31 ([5c23c85](https://gitlab.com/kerygmadigital/BibleBot/BibleBot/-/commit/5c23c85678051bc2884adfe54cb49a102aab808a))
+
+## [4.2.1](https://gitlab.com/kerygmadigital/BibleBot/BibleBot/compare/v4.2.0..v4.2.1) - 2026-11-10
+
+### 🔧 Fixes
+
+- Discord seems to not recognize theme-color for some reason ([caaeb64](https://gitlab.com/kerygmadigital/BibleBot/BibleBot/-/commit/caaeb643521f74623e5eda7b550591f916f9092c))
+
 ## [4.2.0](https://gitlab.com/kerygmadigital/BibleBot/BibleBot/compare/v4.1.12..v4.2.0) - 2026-11-10
 
 ### 🚀 Features
