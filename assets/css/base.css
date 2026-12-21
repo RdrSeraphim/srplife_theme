@@ -4,6 +4,8 @@ html {
     font-size: 16px;
     color: var(--wm-text);
     font-family: var(--font-sans);
+    font-size-adjust: from-font;
+    text-rendering: optimizeLegibility;
     /* Background image already set by user */
     background-image: url("/images/gate_mocha.jpg");
     background-attachment: fixed;

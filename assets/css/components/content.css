@@ -2,7 +2,7 @@
 .gh-content {
     line-height: 1.6;
     font-family: var(--font-sans);
-    font-size: 1rem;
+    font-size: 16px;
     color: var(--cm-subtext1);
 }
 
@@ -22,6 +22,7 @@
 .gh-content h6 {
     font-family: var(--font-sans);
     margin-top: 1.2em;
+    letter-spacing: -1px;
     margin-bottom: 0.4em;
     padding-bottom: 0.2em;
     color: var(--cm-mauve);
@@ -63,6 +64,7 @@
     background-color: var(--cm-mantle);
     overflow-x: auto;
     margin: 1.5em 0;
+    font-family: var(--font-mono);
 }
 
 .gh-content :not(pre) > code {
@@ -70,6 +72,12 @@
     border: 1px solid var(--cm-mauve);
     background-color: var(--cm-mantle);
     margin: 1.5em 0;
+    font-family: var(--font-mono);
+}
+
+.gh-content .highlight {
+    font-family: var(--font-mono);
+    font-size: 14px;
 }
 
 .gh-content blockquote {

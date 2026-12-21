@@ -37,7 +37,7 @@
     --wm-text-muted: var(--cm-overlay1);
     --wm-accent: var(--cm-mauve);
 
-    --font-sans: 'PragmataPro Patched Liga', 'Lucida Sans', 'Lucida Grande', 'Lucida Sans Unicode', sans-serif;
+    --font-sans: 'Ioskeley Mono SemiCondensed', 'PragmataPro Patched Liga', 'Lucida Sans', 'Lucida Grande', 'Lucida Sans Unicode', sans-serif;
     --font-serif: 'Georgia Pro', 'Source Serif 4', 'Lora', 'Times New Roman', serif;
-    --font-mono: 'PragmataPro Patched Mono Liga', 'PragmataPro Mono Liga', 'PragmataPro Mono', 'PragmataPro', 'JetBrains Mono', monospace;
+    --font-mono: 'Ioskeley Mono SemiCondensed', 'PragmataPro Patched Mono Liga', 'PragmataPro Mono Liga', 'PragmataPro Mono', 'PragmataPro', 'JetBrains Mono', monospace;
 }

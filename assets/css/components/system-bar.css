@@ -11,7 +11,7 @@
     align-items: center;
     padding: 0;
     font-family: var(--font-sans);
-    font-size: 0.75rem;
+    font-size: 13px;
 }
 
 .system-bar-content {
@@ -55,7 +55,7 @@
     margin: 3px 0;
     padding: 5px 2px;
     border-bottom: 2px solid var(--cm-surface1);
-    font-size: .8rem;
+    font-size: 13px;
     color: var(--cm-text);
 }
 
@@ -89,7 +89,7 @@
     border-bottom: 2px solid var(--cm-mantle);
     text-decoration: none;
     font-weight: normal;
-    font-size: 0.75rem;
+    font-size: 13px;
     transition: background-color 0.1s ease, color 0.1s ease;
 }
 
@@ -134,7 +134,7 @@
     height: 100%;
     color: var(--cm-subtext0);
     font-family: var(--font-sans);
-    font-size: 0.75rem;
+    font-size: 13px;
     cursor: default;
     min-width: 140px;
     text-align: center;
@@ -157,7 +157,7 @@
     background: none;
     border: none;
     font-family: var(--font-sans);
-    font-size: 0.85rem;
+    font-size: 13px;
     cursor: pointer;
 }
 
@@ -223,7 +223,7 @@
         background-color: var(--cm-mantle);
         color: var(--cm-subtext1);
         border-bottom: 2px solid var(--cm-mantle);
-        font-size: 0.75rem;
+        font-size: 13px;
     }
 
     .wm-workspace-indicator:hover,
@@ -244,7 +244,7 @@
         padding: 5px 12px;
         background-color: #181825 !important;
         color: var(--cm-subtext0);
-        font-size: 0.75rem;
+        font-size: 13px;
         min-width: auto;
     }
 }

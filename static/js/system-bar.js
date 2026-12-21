@@ -49,6 +49,7 @@ document.addEventListener("DOMContentLoaded", function () {
             let hours = now.getHours();
             const ampm = hours < 12 ? "AM" : "PM";
             hours = hours < 13 ? hours : hours - 12;
+            hours = hours == 0 ? 12 : hours;
             let minutes = now.getMinutes();
             let seconds = now.getSeconds();
 

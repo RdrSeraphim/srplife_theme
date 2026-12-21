@@ -79,9 +79,9 @@
 }
 
 .wm-terminal-content p {
-    font-size: 10.5pt;
+    font-size: 10pt;
     margin: 0 0 10px;
-    line-height: 0.392;
+    line-height: 0.6;
 }
 
 .wm-terminal-content .terminal-prompt-bg {
@@ -92,6 +92,7 @@
 
 .wm-terminal-content .terminal-prompt-arrow {
     background-color: var(--cm-base);
+    margin-left: -0.3pt;
     color: #5F5F87;
 }
 
