@@ -4,6 +4,12 @@ All notable changes to this project will be documented in this file.
 
 This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [5.0.0](https://gitlab.com/kerygmadigital/BibleBot/BibleBot/compare/v4.3.0..v5.0.0) - 2026-12-22
+
+### 🚀 Features
+
+- [**breaking**] Upgrade to Hugo v0.172.4 and add built-in client-side search ([0da45e5](https://gitlab.com/kerygmadigital/BibleBot/BibleBot/-/commit/0da45e56d8f223692edbfa4922d0f0dfcebea6af))
+
 ## [4.3.0](https://gitlab.com/kerygmadigital/BibleBot/BibleBot/compare/v4.2.2..v4.3.0) - 2026-12-21
 
 ### 🚀 Features
