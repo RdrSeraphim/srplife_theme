@@ -17,7 +17,7 @@
 				<div class="post-header-content">
 					<h1 class="post-title p-name">{{ .Title }}</h1>
 					<section class="post-meta">
-						<time class="post-date dt-published" datetime="{{ .Date.Format " 2006-01-02" }}">
+						<time class="post-date dt-published" datetime="{{ .Date.Format "2006-01-02" }}">
 							{{ .Date.Format "2 January 2006" }}
 						</time>
 						{{- with (index (.GetTerms "t") 0) }}in <a class="p-category" href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>{{ end }}

@@ -44,8 +44,20 @@
 			<span id="wm-title">{{ .Title | default .Site.Title }}</span>
 		</div>
 
-		{{- /* Right: System tray (clock) */ -}}
+		{{- /* Right: System tray (search + clock) */ -}}
 		<div class="system-bar-tray">
+			{{- if site.SearchClient }}
+				<button
+					type="button"
+					id="wm-search-trigger"
+					class="wm-system-bar-btn wm-search-trigger"
+					command="show-modal"
+					commandfor="wm-search-dialog"
+					aria-label="Search site">
+					<span class="wm-search-trigger-label">Search</span>
+					<kbd class="wm-search-kbd">/</kbd>
+				</button>
+			{{- end }}
 			<div id="wm-clock"></div>
 		</div>
 	</div>

@@ -16,6 +16,8 @@
 			{{ partial "footer.html" . }}
 		</div>
 
+		{{ partial "search.html" . }}
+
 		{{- /* Scripts */ -}}
         <script src="{{ "js/sidenotes.js" | relURL }}"></script>
         <script src="{{ "js/post-utils.js" | relURL }}"></script>
@@ -23,5 +25,8 @@
         <script src="{{ "js/webmentions.js" | relURL }}"></script>
         <script src="{{ "js/gallery.js" | relURL }}"></script>
         <script src="{{ "js/wikiref.js" | relURL }}"></script>
+        {{- if site.SearchClient }}
+        <script src="{{ "js/search.js" | relURL }}" defer></script>
+        {{- end }}
 	</body>
 </html>

@@ -107,6 +107,8 @@
     display: flex;
     align-items: center;
     justify-content: center;
+    height: 100%;
+    border-bottom: 2px solid transparent;
     color: var(--cm-text);
     white-space: nowrap;
     overflow: hidden;
@@ -132,6 +134,7 @@
     align-items: center;
     padding: 0 12px;
     height: 100%;
+    border-bottom: 2px solid transparent;
     color: var(--cm-subtext0);
     font-family: var(--font-sans);
     font-size: 13px;
@@ -158,6 +161,7 @@
     border: none;
     font-family: var(--font-sans);
     font-size: 13px;
+    font-weight: normal;
     cursor: pointer;
 }
 
@@ -241,6 +245,7 @@
         height: auto !important;
         justify-content: center;
         border-top: 1px solid var(--cm-surface0);
+        border-bottom: none;
         padding: 5px 12px;
         background-color: #181825 !important;
         color: var(--cm-subtext0);

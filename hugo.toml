@@ -1,5 +1,17 @@
 enableGitInfo = true
 
+[module.hugoVersion]
+min = "0.172.4"
+
+[search]
+enable = true
+fragments = false
+facets = ["search_section", "t", "category"]
+
+[[search.includes]]
+kind = "page"
+path = "/{posts,wiki,pages}/**"
+
 # Theme-level configuration for module mounts
 [[module.mounts]]
 source = "assets"

@@ -5,16 +5,36 @@ locale        = "en-US"
 theme         = "srplife_theme"
 title         = "Rdr. Seraphim Pardee"
 
+[build.cleanDestinationDir]
+enable = true
+
 [pagination]
 disableAliases = false
 pagerSize      = 6
 path           = 'page'
 
-[cascade]
-    [cascade.params]
-    title = "~/404"
+[[cascade]]
+title = "~/404"
     [cascade.target]
     path = "/404"
+
+[[cascade]]
+    [cascade.params]
+    search_section = "posts"
+    [cascade.target]
+    path = "/posts/**"
+
+[[cascade]]
+    [cascade.params]
+    search_section = "wiki"
+    [cascade.target]
+    path = "/wiki/**"
+
+[[cascade]]
+    [cascade.params]
+    search_section = "pages"
+    [cascade.target]
+    path = "/pages/**"
 
 [params]
 author       = "Rdr. Seraphim Pardee"

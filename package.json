@@ -24,12 +24,12 @@
     "devDependencies": {
         "autoprefixer": "^10.7.1",
         "cssnano": "^7.1.9",
-        "lucide-static": "^1.84.0",
-        "postcss": "^8.5.34",
+        "lucide-static": "^1.94.0",
+        "postcss": "^8.5.35",
         "postcss-cli": "^11.0.1",
         "postcss-import": "^16.2.0",
         "postcss-nested": "^7.0.2",
-        "prettier": "^3.10.1",
+        "prettier": "^3.10.3",
         "prettier-plugin-toml": "^2.0.6",
         "simple-icons": "^12.4.0"
     }
