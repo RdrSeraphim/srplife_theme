@@ -6,7 +6,7 @@ The old CDE theme can be found in the `cde` branch. The old Ghost theme can be f
 
 ## Usage
 
-In your Hugo repo, run `hugo mod add github.com/RdrSeraphim/srplife_theme/v4`, then in your `hugo.toml` file, set `theme = "github.com/RdrSeraphim/srplife_theme/v4"`.
+In your Hugo repo, run `hugo mod add github.com/RdrSeraphim/srplife_theme/v5`, then in your `hugo.toml` file, set `theme = "github.com/RdrSeraphim/srplife_theme/v5"`.
 
 If an update is available, run `hugo mod get -u && hugo mod tidy`.
 
