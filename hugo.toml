@@ -4,13 +4,13 @@ enableGitInfo = true
 min = "0.172.4"
 
 [search]
-enable = true
+enable    = true
+facets    = ["search_section", "t", "category"]
 fragments = false
-facets = ["search_section", "t", "category"]
 
-[[search.includes]]
-kind = "page"
-path = "/{posts,wiki,pages}/**"
+    [[search.includes]]
+    kind = "page"
+    path = "/{posts,wiki,pages}/**"
 
 # Theme-level configuration for module mounts
 [[module.mounts]]
