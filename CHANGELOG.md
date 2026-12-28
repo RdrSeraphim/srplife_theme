@@ -4,6 +4,12 @@ All notable changes to this project will be documented in this file.
 
 This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [6.0.0](https://gitlab.com/kerygmadigital/BibleBot/BibleBot/compare/v5.0.1..v6.0.0) - 2026-12-28
+
+### 🚀 Features
+
+- [**breaking**] Switch to astro ([ca45bae](https://gitlab.com/kerygmadigital/BibleBot/BibleBot/-/commit/ca45bae1607608ea66c51d4f57b2093fc717af0f))
+
 ## [5.0.0](https://gitlab.com/kerygmadigital/BibleBot/BibleBot/compare/v4.3.0..v5.0.0) - 2026-12-22
 
 ### 🚀 Features

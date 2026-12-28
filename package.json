@@ -2,7 +2,7 @@
     "name": "srplife-theme",
     "description": "A Sway/Catppuccin Mocha tiling WM theme for Astro.",
     "demo": "https://srp.life",
-    "version": "5.0.0-astro.0",
+    "version": "6.0.0",
     "type": "module",
     "workspaces": [
         "exampleSite"
@@ -24,7 +24,7 @@
         "preview": "npm --workspace=exampleSite run preview",
         "check": "npm --workspace=exampleSite run check"
     },
-    "license": "MIT",
+    "license": "BSD-2-Clause",
     "author": {
         "name": "Seraphim Pardee",
         "email": "me@srp.life",
