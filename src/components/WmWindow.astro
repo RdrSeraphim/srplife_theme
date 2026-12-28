@@ -1,0 +1,16 @@
+---
+interface Props {
+	title?: string;
+	style?: string;
+	class?: string;
+}
+
+const { title = '~', style, class: extraClass } = Astro.props;
+const classes = extraClass ? `wm-window ${extraClass}` : 'wm-window';
+---
+
+<div class={classes} data-wm-title={title} style={style}>
+	<div class="wm-window-content">
+		<slot />
+	</div>
+</div>

@@ -1,0 +1,42 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import WikiSidebar from '../components/WikiSidebar.astro';
+import WmWindow from '../components/WmWindow.astro';
+import WikiEntryList from '../components/WikiEntryList.astro';
+import Pagination from '../components/Pagination.astro';
+import type { WikiEntry } from '../utils/content.ts';
+
+interface Props {
+	categoryName: string;
+	categorySlug: string;
+	entries: WikiEntry[];
+	currentPage: number;
+	totalPages: number;
+	prevUrl?: string;
+	nextUrl?: string;
+}
+
+const { categoryName, categorySlug, entries, currentPage, totalPages, prevUrl, nextUrl } = Astro.props;
+---
+
+<BaseLayout title={categoryName} bodyClass="wiki">
+	<div class="container home-layout">
+		<WikiSidebar activeCategory={categorySlug} />
+
+		<main class="post-column h-feed">
+			<WmWindow
+				title={`~/wiki/categories/${categorySlug}`}
+				style="min-height: 80vh;"
+				class="paginated-window"
+			>
+				<WikiEntryList entries={entries} />
+				<Pagination
+					currentPage={currentPage}
+					totalPages={totalPages}
+					prevUrl={prevUrl}
+					nextUrl={nextUrl}
+				/>
+			</WmWindow>
+		</main>
+	</div>
+</BaseLayout>

@@ -1,0 +1,17 @@
+---
+import { getCollection } from 'astro:content';
+import WikiEntryLayout from '../../layouts/WikiEntryLayout.astro';
+import { filterPublished } from '../../utils/content.ts';
+
+export async function getStaticPaths() {
+	const entries = filterPublished(await getCollection('wiki'));
+	return entries.map((entry) => ({
+		params: { slug: entry.data.slug },
+		props: { entry },
+	}));
+}
+
+const { entry } = Astro.props;
+---
+
+<WikiEntryLayout entry={entry} />

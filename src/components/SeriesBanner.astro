@@ -1,0 +1,53 @@
+---
+import { getCollection } from 'astro:content';
+import { filterPublished, sortByDateAsc, urlize, type PostEntry } from '../utils/content.ts';
+
+interface Props {
+	post: PostEntry;
+}
+
+const { post } = Astro.props;
+const seriesName = post.data.series[0];
+let seriesSlug = '';
+let total = 0;
+let currentIndex = 0;
+let prev: PostEntry | undefined;
+let next: PostEntry | undefined;
+
+if (seriesName) {
+	seriesSlug = urlize(seriesName);
+	const allPosts = filterPublished(await getCollection('posts'));
+	const members = sortByDateAsc(
+		allPosts.filter((p) => p.data.series.some((s) => urlize(s) === seriesSlug)),
+	);
+	total = members.length;
+	const idx = members.findIndex((p) => p.data.slug === post.data.slug);
+	if (idx !== -1) {
+		currentIndex = idx + 1;
+		prev = idx > 0 ? members[idx - 1] : undefined;
+		next = idx < total - 1 ? members[idx + 1] : undefined;
+	}
+}
+---
+
+{seriesName && total > 0 && (
+	<div class="series-strip" aria-label="Post series navigation" data-pagefind-ignore>
+		<div class="series-strip-left">
+			<span class="series-badge">SERIES</span>
+			<a href={`/series/${seriesSlug}/`} class="series-name">{seriesName}</a>
+			<span class="series-count">· Part {currentIndex} of {total}</span>
+		</div>
+		<div class="series-strip-nav">
+			{prev ? (
+				<a href={`/${prev.data.slug}/`} class="wm-btn" title={prev.data.title}>← Prev</a>
+			) : (
+				<span class="wm-btn disabled" aria-disabled="true">← Prev</span>
+			)}
+			{next ? (
+				<a href={`/${next.data.slug}/`} class="wm-btn" title={next.data.title}>Next →</a>
+			) : (
+				<span class="wm-btn disabled" aria-disabled="true">Next →</span>
+			)}
+		</div>
+	</div>
+)}

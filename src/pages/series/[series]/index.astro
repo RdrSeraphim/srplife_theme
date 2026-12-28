@@ -1,0 +1,50 @@
+---
+import { getCollection } from 'astro:content';
+import { themeConfig } from 'virtual:srplife/config';
+import SeriesTermLayout from '../../../layouts/SeriesTermLayout.astro';
+import { filterPublished, sortByDateAsc, urlize } from '../../../utils/content.ts';
+
+export async function getStaticPaths() {
+	const pagerSize = themeConfig.pagination.pagerSize;
+	const posts = sortByDateAsc(filterPublished(await getCollection('posts')));
+	const seriesMap = new Map<string, { name: string; posts: typeof posts }>();
+
+	for (const post of posts) {
+		for (const s of post.data.series) {
+			const slug = urlize(s);
+			const existing = seriesMap.get(slug);
+			if (existing) {
+				existing.posts.push(post);
+			} else {
+				seriesMap.set(slug, { name: s, posts: [post] });
+			}
+		}
+	}
+
+	return [...seriesMap.entries()].map(([slug, { name, posts: sPosts }]) => {
+		const totalPages = Math.max(1, Math.ceil(sPosts.length / pagerSize));
+		return {
+			params: { series: slug },
+			props: {
+				seriesName: name,
+				seriesSlug: slug,
+				posts: sPosts.slice(0, pagerSize),
+				currentPage: 1,
+				totalPages,
+				nextUrl: totalPages > 1 ? `/series/${slug}/page/2/` : undefined,
+			},
+		};
+	});
+}
+
+const { seriesName, seriesSlug, posts, currentPage, totalPages, nextUrl } = Astro.props;
+---
+
+<SeriesTermLayout
+	seriesName={seriesName}
+	seriesSlug={seriesSlug}
+	posts={posts}
+	currentPage={currentPage}
+	totalPages={totalPages}
+	nextUrl={nextUrl}
+/>

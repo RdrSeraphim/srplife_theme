@@ -1,0 +1,35 @@
+---
+import { getCollection } from 'astro:content';
+import PostLayout from '../layouts/PostLayout.astro';
+import PageLayout from '../layouts/PageLayout.astro';
+import { filterPublished, type PageEntry, type PostEntry } from '../utils/content.ts';
+
+export async function getStaticPaths() {
+	const posts = filterPublished(await getCollection('posts'));
+	const pages = filterPublished(await getCollection('pages'));
+
+	const postPaths = posts.map((post) => ({
+		params: { slug: post.data.slug },
+		props: { kind: 'post' as const, entry: post },
+	}));
+
+	const pagePaths = pages.map((page) => ({
+		params: { slug: page.data.slug },
+		props: { kind: 'page' as const, entry: page },
+	}));
+
+	return [...postPaths, ...pagePaths];
+}
+
+type Props =
+	| { kind: 'post'; entry: PostEntry }
+	| { kind: 'page'; entry: PageEntry };
+
+const props = Astro.props as Props;
+---
+
+{props.kind === 'post' ? (
+	<PostLayout post={props.entry} />
+) : (
+	<PageLayout page={props.entry} />
+)}

@@ -1,0 +1,19 @@
+---
+interface Props {
+	src: string;
+	alt?: string;
+	width?: number | string;
+	height?: number | string;
+}
+const { src, alt = '', width, height } = Astro.props;
+const hasCaption = Astro.slots.has('default');
+---
+
+<figure class={`kg-card kg-image-card${hasCaption ? ' kg-card-hascaption' : ''}`}>
+	<img src={src} class="kg-image" alt={alt} width={width} height={height} loading="lazy" />
+	{hasCaption && (
+		<figcaption>
+			<span style="white-space: pre-wrap;"><slot /></span>
+		</figcaption>
+	)}
+</figure>

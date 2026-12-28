@@ -1,0 +1,48 @@
+/* Ioskeley Mono SemiCondensed — active weights only (bundled via Vite) */
+@font-face {
+  font-family: 'Ioskeley Mono SemiCondensed';
+  src: url('../assets/fonts/IoskeleyMono-SemiCondensed.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Ioskeley Mono SemiCondensed';
+  src: url('../assets/fonts/IoskeleyMono-SemiCondensedItalic.woff2') format('woff2');
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Ioskeley Mono SemiCondensed';
+  src: url('../assets/fonts/IoskeleyMono-SemiCondensedMedium.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Ioskeley Mono SemiCondensed';
+  src: url('../assets/fonts/IoskeleyMono-SemiCondensedSemiBold.woff2') format('woff2');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Ioskeley Mono SemiCondensed';
+  src: url('../assets/fonts/IoskeleyMono-SemiCondensedBold.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Ioskeley Mono SemiCondensed';
+  src: url('../assets/fonts/IoskeleyMono-SemiCondensedBoldItalic.woff2') format('woff2');
+  font-weight: 700;
+  font-style: italic;
+  font-display: swap;
+}

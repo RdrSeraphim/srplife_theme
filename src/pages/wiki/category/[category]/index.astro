@@ -1,0 +1,50 @@
+---
+import { getCollection } from 'astro:content';
+import { themeConfig } from 'virtual:srplife/config';
+import WikiCategoryLayout from '../../../../layouts/WikiCategoryLayout.astro';
+import { filterPublished, sortByTitleAsc, urlize } from '../../../../utils/content.ts';
+
+export async function getStaticPaths() {
+	const pagerSize = themeConfig.pagination.pagerSize;
+	const entries = sortByTitleAsc(filterPublished(await getCollection('wiki')));
+	const catMap = new Map<string, { name: string; entries: typeof entries }>();
+
+	for (const entry of entries) {
+		for (const cat of entry.data.category) {
+			const slug = urlize(cat);
+			const existing = catMap.get(slug);
+			if (existing) {
+				existing.entries.push(entry);
+			} else {
+				catMap.set(slug, { name: cat, entries: [entry] });
+			}
+		}
+	}
+
+	return [...catMap.entries()].map(([slug, { name, entries: catEntries }]) => {
+		const totalPages = Math.max(1, Math.ceil(catEntries.length / pagerSize));
+		return {
+			params: { category: slug },
+			props: {
+				categoryName: name,
+				categorySlug: slug,
+				entries: catEntries.slice(0, pagerSize),
+				currentPage: 1,
+				totalPages,
+				nextUrl: totalPages > 1 ? `/wiki/category/${slug}/page/2/` : undefined,
+			},
+		};
+	});
+}
+
+const { categoryName, categorySlug, entries, currentPage, totalPages, nextUrl } = Astro.props;
+---
+
+<WikiCategoryLayout
+	categoryName={categoryName}
+	categorySlug={categorySlug}
+	entries={entries}
+	currentPage={currentPage}
+	totalPages={totalPages}
+	nextUrl={nextUrl}
+/>

@@ -1,0 +1,38 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import Profile from '../components/Profile.astro';
+import WmWindow from '../components/WmWindow.astro';
+
+interface SeriesItem {
+	name: string;
+	slug: string;
+	count: number;
+}
+
+interface Props {
+	seriesList: SeriesItem[];
+}
+
+const { seriesList } = Astro.props;
+---
+
+<BaseLayout title="Series" bodyClass="series">
+	<div class="container home-layout">
+		<Profile />
+
+		<main class="post-column h-feed">
+			<WmWindow title="~/series" style="min-height: 80vh;">
+				<ul class="series-index-list">
+					{seriesList.map((s) => (
+						<li>
+							<a href={`/series/${s.slug}/`}>{s.name}</a>
+							<span class="series-count">
+								({s.count} {s.count === 1 ? 'part' : 'parts'})
+							</span>
+						</li>
+					))}
+				</ul>
+			</WmWindow>
+		</main>
+	</div>
+</BaseLayout>

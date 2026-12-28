@@ -1,0 +1,36 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import WikiSidebar from '../components/WikiSidebar.astro';
+import WmWindow from '../components/WmWindow.astro';
+import WikiEntryList from '../components/WikiEntryList.astro';
+import Pagination from '../components/Pagination.astro';
+import type { WikiEntry } from '../utils/content.ts';
+
+interface Props {
+	entries: WikiEntry[];
+	currentPage: number;
+	totalPages: number;
+	prevUrl?: string;
+	nextUrl?: string;
+}
+
+const { entries, currentPage, totalPages, prevUrl, nextUrl } = Astro.props;
+---
+
+<BaseLayout title="Wiki" bodyClass="wiki">
+	<div class="container home-layout">
+		<WikiSidebar isWikiIndex />
+
+		<main class="post-column h-feed">
+			<WmWindow title="~/content/wiki" style="min-height: 80vh;" class="paginated-window">
+				<WikiEntryList entries={entries} />
+				<Pagination
+					currentPage={currentPage}
+					totalPages={totalPages}
+					prevUrl={prevUrl}
+					nextUrl={nextUrl}
+				/>
+			</WmWindow>
+		</main>
+	</div>
+</BaseLayout>

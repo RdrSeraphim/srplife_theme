@@ -1,0 +1,80 @@
+---
+import { formatDisplayDate, formatIsoDate, urlize, type PostEntry } from '../utils/content.ts';
+import { optimizeLocalImage } from '../utils/images.ts';
+
+interface Props {
+	post: PostEntry;
+}
+
+const { post } = Astro.props;
+const permalink = `/${post.data.slug}/`;
+const cover = await optimizeLocalImage(post.data.cover, post.data.dirPath, 1200);
+const coverExternal =
+	post.data.cover && !cover
+		? post.data.cover.startsWith('http')
+			? post.data.cover
+			: post.data.cover.startsWith('/')
+				? post.data.cover
+				: `/${post.data.cover}`
+		: undefined;
+const coverAlt = post.data.cover_alt || post.data.title;
+const firstTag = post.data.t[0];
+const extraTags = post.data.t.slice(1);
+---
+
+<article class="post-list-item h-entry">
+	{cover ? (
+		<a href={permalink} class="post-card-image-link">
+			<img
+				class="post-feature-image"
+				src={cover.src}
+				width={cover.width || undefined}
+				height={cover.height || undefined}
+				alt={coverAlt}
+				loading="lazy"
+			/>
+		</a>
+	) : coverExternal ? (
+		<a href={permalink} class="post-card-image-link">
+			<img class="post-feature-image" src={coverExternal} alt={coverAlt} loading="lazy" />
+		</a>
+	) : null}
+
+	<div class="post-card-content">
+		<header>
+			<h2 class="post-title p-name">
+				<a href={permalink} class="u-url">{post.data.title}</a>
+			</h2>
+			<div class="post-meta">
+				<time class="dt-published" datetime={formatIsoDate(post.data.date, post.data.dateRaw)}>
+					{formatDisplayDate(post.data.date, post.data.dateRaw)}
+				</time>
+				{firstTag && (
+					<>
+						{' '}in <a href={`/t/${urlize(firstTag)}/`}>{firstTag}</a>
+					</>
+				)}
+				{extraTags.length > 0 && (
+					<span class="additional-tags wm-btn">
+						+
+						<div class="more-tags">
+							{extraTags.map((tag) => (
+								<a href={`/t/${urlize(tag)}/`}>{tag}</a>
+							))}
+						</div>
+					</span>
+				)}
+				{' '}(<span class="reading-time">{post.data.readingTime} minute read</span>)
+			</div>
+		</header>
+
+		<section class="post-excerpt p-summary">
+			<p>
+				{post.data.summary}
+				<br />
+				<br />
+				<a href={permalink}>Read More</a>
+			</p>
+		</section>
+	</div>
+</article>

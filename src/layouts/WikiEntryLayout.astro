@@ -1,0 +1,76 @@
+---
+import { themeConfig } from 'virtual:srplife/config';
+import BaseLayout from './BaseLayout.astro';
+import WikiSidebar from '../components/WikiSidebar.astro';
+import WmWindow from '../components/WmWindow.astro';
+import {
+	formatDisplayDate,
+	formatIsoDate,
+	formatIsoDateTime,
+	urlize,
+	type WikiEntry,
+} from '../utils/content.ts';
+import { optimizeContentHtml } from '../utils/images.ts';
+
+interface Props {
+	entry: WikiEntry;
+}
+
+const { entry } = Astro.props;
+const wmTitle = `~/${entry.data.sourcePath}`;
+const firstCat = entry.data.category[0];
+const activeCatSlug = firstCat ? urlize(firstCat) : undefined;
+const optimizedHtml = await optimizeContentHtml(entry.rendered?.html ?? '', entry.data.dirPath);
+---
+
+<BaseLayout
+	title={entry.data.title}
+	description={entry.data.description || entry.data.summary}
+	bodyClass="wiki"
+	ogType="article"
+	publishedTime={formatIsoDateTime(entry.data.date, entry.data.dateRaw)}
+	isPage
+>
+	<div class="container home-layout">
+		<WikiSidebar activeCategory={activeCatSlug} />
+
+		<main class="post-column h-entry">
+			<WmWindow title={wmTitle} style="min-height: 80vh;">
+				<article class="wiki-entry" data-pagefind-body>
+					<span data-pagefind-filter="search_section:wiki" hidden></span>
+					{entry.data.category.map((cat) => (
+						<span data-pagefind-filter={`category:${cat}`} hidden></span>
+					))}
+
+					<header class="wiki-entry-header">
+						<h1 class="post-title p-name">{entry.data.title}</h1>
+						<div class="post-meta" data-pagefind-ignore>
+							<time class="dt-published" datetime={formatIsoDate(entry.data.date, entry.data.dateRaw)}>
+								{formatDisplayDate(entry.data.date, entry.data.dateRaw)}
+							</time>
+							{firstCat && (
+								<>
+									{' '}in <a href={`/wiki/category/${urlize(firstCat)}/`}>{firstCat}</a>
+								</>
+							)}
+							{' '}({entry.data.readingTime} minute read)
+							{themeConfig.contentRepo && (
+								<>
+									{' '}
+									<a
+										href={`${themeConfig.contentRepo}/blob/main/${entry.data.sourcePath}`}
+										class="post-src-link"
+									>
+										[src]
+									</a>
+								</>
+							)}
+						</div>
+					</header>
+
+					<section class="gh-content e-content" set:html={optimizedHtml} />
+				</article>
+			</WmWindow>
+		</main>
+	</div>
+</BaseLayout>

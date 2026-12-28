@@ -1,0 +1,40 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import Profile from '../components/Profile.astro';
+import WmWindow from '../components/WmWindow.astro';
+import PostCard from '../components/PostCard.astro';
+import Pagination from '../components/Pagination.astro';
+import type { PostEntry } from '../utils/content.ts';
+
+interface Props {
+	tagName: string;
+	tagSlug: string;
+	posts: PostEntry[];
+	currentPage: number;
+	totalPages: number;
+	prevUrl?: string;
+	nextUrl?: string;
+}
+
+const { tagName, tagSlug, posts, currentPage, totalPages, prevUrl, nextUrl } = Astro.props;
+---
+
+<BaseLayout title={tagName} bodyClass="t">
+	<div class="container home-layout">
+		<Profile />
+
+		<main class="post-column h-feed">
+			<WmWindow title={`~/t/${tagSlug}`} style="min-height: 80vh;">
+				{posts.map((post) => (
+					<PostCard post={post} />
+				))}
+				<Pagination
+					currentPage={currentPage}
+					totalPages={totalPages}
+					prevUrl={prevUrl}
+					nextUrl={nextUrl}
+				/>
+			</WmWindow>
+		</main>
+	</div>
+</BaseLayout>

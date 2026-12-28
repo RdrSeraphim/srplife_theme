@@ -1,0 +1,51 @@
+---
+import { getCollection } from 'astro:content';
+import { themeConfig } from 'virtual:srplife/config';
+import WmWindow from './WmWindow.astro';
+import IconBtn from './IconBtn.astro';
+import { getSiteGitInfo, renderInlineMarkup } from '../utils/content.ts';
+
+const wikiEntries = await getCollection('wiki');
+const bioHtml = renderInlineMarkup(themeConfig.bio, wikiEntries);
+const socialLinks = Object.values(themeConfig.socialLinks).sort((a, b) => a.order - b.order);
+const gitInfo = themeConfig.enableGitInfo ? getSiteGitInfo() : undefined;
+const profileImage = themeConfig.profileImage
+	? themeConfig.profileImage.startsWith('/') || themeConfig.profileImage.startsWith('http')
+		? themeConfig.profileImage
+		: `/${themeConfig.profileImage}`
+	: undefined;
+---
+
+<aside class="profile-column" data-pagefind-ignore>
+	<WmWindow title="~">
+		{profileImage ? (
+			<img src={profileImage} alt={themeConfig.title} class="profile-photo" />
+		) : (
+			<div
+				class="profile-photo"
+				style="height: 200px; display: flex; align-items: center; justify-content: center; background: #ddd;"
+			>
+				<span>No Photo</span>
+			</div>
+		)}
+
+		<h2 class="profile-name">{themeConfig.title}</h2>
+		<div class="profile-bio" set:html={bioHtml} />
+
+		<ul class="profile-social">
+			{socialLinks.map((link) => (
+				<a href={link.url}>
+					<IconBtn name={link.icon} pack={link.pack} />
+				</a>
+			))}
+		</ul>
+
+		{gitInfo && (
+			<div class="profile-git-info">
+				<p>
+					Last updated: {gitInfo.commitDate} ({themeConfig.contentRepo ? <a href={`${themeConfig.contentRepo}/commit/${gitInfo.hash}`}>{gitInfo.abbreviatedHash}</a> : gitInfo.abbreviatedHash})
+				</p>
+			</div>
+		)}
+	</WmWindow>
+</aside>

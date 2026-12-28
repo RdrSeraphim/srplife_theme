@@ -1,0 +1,13 @@
+---
+interface Props {
+	description: string;
+}
+const { description } = Astro.props;
+---
+
+<span class="wiki-ref" tabindex="0">
+	<slot />
+	<span class="wiki-ref-tooltip">
+		<span class="wiki-ref-summary">{description}</span>
+	</span>
+</span>

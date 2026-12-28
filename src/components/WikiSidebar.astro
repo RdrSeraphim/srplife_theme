@@ -1,0 +1,63 @@
+---
+import { getCollection } from 'astro:content';
+import { themeConfig } from 'virtual:srplife/config';
+import WmWindow from './WmWindow.astro';
+import { filterPublished, getSiteGitInfo, urlize } from '../utils/content.ts';
+
+interface Props {
+	activeCategory?: string;
+	isWikiIndex?: boolean;
+}
+
+const { activeCategory, isWikiIndex = false } = Astro.props;
+const wikiEntries = filterPublished(await getCollection('wiki'));
+
+const categoryCounts = new Map<string, { name: string; slug: string; count: number }>();
+for (const entry of wikiEntries) {
+	for (const cat of entry.data.category) {
+		const slug = urlize(cat);
+		const existing = categoryCounts.get(slug);
+		if (existing) {
+			existing.count += 1;
+		} else {
+			categoryCounts.set(slug, { name: cat, slug, count: 1 });
+		}
+	}
+}
+const categories = [...categoryCounts.values()].sort((a, b) => a.name.localeCompare(b.name));
+const gitInfo = themeConfig.enableGitInfo ? getSiteGitInfo() : undefined;
+---
+
+<aside class="profile-column" data-pagefind-ignore>
+	<WmWindow title="~/wiki/category">
+		<nav class="categories">
+			<a
+				class={`wm-btn wiki-category-link${isWikiIndex ? ' active' : ''}`}
+				href="/wiki/"
+			>
+				All
+			</a>
+			{categories.length > 0 ? (
+				categories.map((cat) => (
+					<a
+						class={`wm-btn wiki-category-link${activeCategory === cat.slug ? ' active' : ''}`}
+						href={`/wiki/category/${cat.slug}/`}
+					>
+						{cat.name}
+						<span class="wiki-category-count">{cat.count}</span>
+					</a>
+				))
+			) : (
+				<p class="wiki-category-empty">No categories yet.</p>
+			)}
+		</nav>
+
+		{gitInfo && (
+			<div class="profile-git-info">
+				<p>
+					Last updated: {gitInfo.commitDate} ({themeConfig.contentRepo ? <a href={`${themeConfig.contentRepo}/commit/${gitInfo.hash}`}>{gitInfo.abbreviatedHash}</a> : gitInfo.abbreviatedHash})
+				</p>
+			</div>
+		)}
+	</WmWindow>
+</aside>

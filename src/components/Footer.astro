@@ -1,0 +1,37 @@
+---
+import { themeConfig } from 'virtual:srplife/config';
+import ccByBadge from '../assets/images/88x31/cc-by.png';
+import archBadge from '../assets/images/88x31/archlinux.gif';
+import bit16Badge from '../assets/images/88x31/16bit.gif';
+import discordBadge from '../assets/images/88x31/discord.gif';
+import quakeBadge from '../assets/images/88x31/quake.gif';
+import neovimBadge from '../assets/images/88x31/neovim.gif';
+import cheezitBadge from '../assets/images/88x31/cheezit.gif';
+import rssBadge from '../assets/images/88x31/rss.gif';
+
+const currentYear = new Date().getFullYear();
+const rssUrl = new URL('feed.xml', themeConfig.baseURL).toString();
+---
+
+<footer data-pagefind-ignore>
+	<p>
+		&copy; 2015-{currentYear} <a href={themeConfig.baseURL}>{themeConfig.title}</a>
+		<br />
+		<br />
+		Published with <a href="https://astro.build">Astro</a> and <a href="https://pages.dev">Cloudflare Pages</a>, using <a href="https://github.com/RdrSeraphim/srplife_theme">srplife_theme</a>.
+		<br />
+		<br />
+		<a href="https://creativecommons.org/licenses/by/4.0/"><img src={ccByBadge.src} alt="CC BY 4.0" width={ccByBadge.width} height={ccByBadge.height} /></a>
+		<a href="https://archlinux.org"><img src={archBadge.src} alt="Arch Linux" width={archBadge.width} height={archBadge.height} /></a>
+		<img src={bit16Badge.src} alt="16-bit" width={bit16Badge.width} height={bit16Badge.height} />
+		<a href="https://discord.gg/t3EKzAu9ed"><img src={discordBadge.src} alt="Discord" width={discordBadge.width} height={discordBadge.height} /></a>
+		<br />
+		<a href="https://quakeengines.github.io"><img src={quakeBadge.src} alt="Quake" width={quakeBadge.width} height={quakeBadge.height} /></a>
+		<a href="https://neovim.io"><img src={neovimBadge.src} alt="Neovim" width={neovimBadge.width} height={neovimBadge.height} /></a>
+		<a href="https://www.cheezit.com"><img src={cheezitBadge.src} alt="Cheez-It" width={cheezitBadge.width} height={cheezitBadge.height} /></a>
+		<a href={rssUrl}><img src={rssBadge.src} alt="RSS" width={rssBadge.width} height={rssBadge.height} /></a>
+		<br />
+		<br />
+		<span class="wiki-ref" tabindex="0"><a href="https://xn--sr8hvo.ws/previous">←</a> An <a href="https://xn--sr8hvo.ws">IndieWeb Webring</a> 🕸💍 <a href="https://xn--sr8hvo.ws/next">→</a><span class="wiki-ref-tooltip"><span class="wiki-ref-summary">The content of other websites in the webring is not inherently endorsed by me and may not reflect my opinions.</span></span></span>
+	</p>
+</footer>

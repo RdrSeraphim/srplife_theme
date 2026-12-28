@@ -1,0 +1,39 @@
+---
+import { themeConfig } from 'virtual:srplife/config';
+import BaseLayout from './BaseLayout.astro';
+import Profile from '../components/Profile.astro';
+import WmWindow from '../components/WmWindow.astro';
+import PostCard from '../components/PostCard.astro';
+import Pagination from '../components/Pagination.astro';
+import type { PostEntry } from '../utils/content.ts';
+
+interface Props {
+	posts: PostEntry[];
+	currentPage: number;
+	totalPages: number;
+	prevUrl?: string;
+	nextUrl?: string;
+}
+
+const { posts, currentPage, totalPages, prevUrl, nextUrl } = Astro.props;
+---
+
+<BaseLayout title={themeConfig.title} isHome={currentPage === 1}>
+	<div class="container home-layout">
+		<Profile />
+
+		<main class="post-column h-feed">
+			<WmWindow title="~/content/posts" style="min-height: 80vh;">
+				{posts.map((post) => (
+					<PostCard post={post} />
+				))}
+				<Pagination
+					currentPage={currentPage}
+					totalPages={totalPages}
+					prevUrl={prevUrl}
+					nextUrl={nextUrl}
+				/>
+			</WmWindow>
+		</main>
+	</div>
+</BaseLayout>

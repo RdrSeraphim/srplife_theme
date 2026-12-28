@@ -1,0 +1,16 @@
+---
+import { getIconSvg } from '../utils/icons.ts';
+
+interface Props {
+	name: string;
+	pack?: 'lucide' | 'simpleicons';
+}
+
+const { name, pack = 'lucide' } = Astro.props;
+const svg = getIconSvg(name, pack);
+const iconClass = pack === 'simpleicons' ? `si si-${name}` : `icon-${name}`;
+---
+
+{svg && (
+	<i class={`wm-btn wm-icon-btn ${iconClass}`} set:html={svg} />
+)}

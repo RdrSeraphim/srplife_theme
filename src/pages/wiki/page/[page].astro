@@ -1,0 +1,36 @@
+---
+import { getCollection } from 'astro:content';
+import { themeConfig } from 'virtual:srplife/config';
+import WikiListLayout from '../../../layouts/WikiListLayout.astro';
+import { filterPublished, sortByTitleAsc } from '../../../utils/content.ts';
+
+export async function getStaticPaths() {
+	const pagerSize = themeConfig.pagination.pagerSize;
+	const entries = sortByTitleAsc(filterPublished(await getCollection('wiki')));
+	const totalPages = Math.max(1, Math.ceil(entries.length / pagerSize));
+	const paths = [];
+	for (let p = 2; p <= totalPages; p++) {
+		paths.push({
+			params: { page: String(p) },
+			props: {
+				entries: entries.slice((p - 1) * pagerSize, p * pagerSize),
+				currentPage: p,
+				totalPages,
+				prevUrl: p === 2 ? '/wiki/' : `/wiki/page/${p - 1}/`,
+				nextUrl: p < totalPages ? `/wiki/page/${p + 1}/` : undefined,
+			},
+		});
+	}
+	return paths;
+}
+
+const { entries, currentPage, totalPages, prevUrl, nextUrl } = Astro.props;
+---
+
+<WikiListLayout
+	entries={entries}
+	currentPage={currentPage}
+	totalPages={totalPages}
+	prevUrl={prevUrl}
+	nextUrl={nextUrl}
+/>

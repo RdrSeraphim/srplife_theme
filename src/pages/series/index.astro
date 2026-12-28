@@ -1,0 +1,24 @@
+---
+import { getCollection } from 'astro:content';
+import SeriesIndexLayout from '../../layouts/SeriesIndexLayout.astro';
+import { filterPublished, urlize } from '../../utils/content.ts';
+
+const posts = filterPublished(await getCollection('posts'));
+const seriesMap = new Map<string, { name: string; slug: string; count: number }>();
+
+for (const post of posts) {
+	for (const s of post.data.series) {
+		const slug = urlize(s);
+		const existing = seriesMap.get(slug);
+		if (existing) {
+			existing.count += 1;
+		} else {
+			seriesMap.set(slug, { name: s, slug, count: 1 });
+		}
+	}
+}
+
+const seriesList = [...seriesMap.values()].sort((a, b) => a.name.localeCompare(b.name));
+---
+
+<SeriesIndexLayout seriesList={seriesList} />

@@ -1,0 +1,74 @@
+---
+import { themeConfig } from 'virtual:srplife/config';
+import { getIconSvg } from '../utils/icons.ts';
+
+const searchIcon = getIconSvg('search', 'lucide');
+const closeIcon = getIconSvg('x', 'lucide');
+---
+
+{themeConfig.search.enabled && (
+	<dialog
+		id="wm-search-dialog"
+		class="wm-search-dialog"
+		closedby="any"
+		aria-labelledby="wm-search-title"
+		data-search-client="/pagefind/pagefind.js"
+		data-pagefind-ignore
+	>
+		<h1 id="wm-search-title" class="sr-only">Search</h1>
+
+		<div class="wm-search-bar">
+			<span class="wm-search-prompt" aria-hidden="true" set:html={searchIcon} />
+			<input
+				type="text"
+				inputmode="search"
+				enterkeyhint="search"
+				role="searchbox"
+				id="wm-search-input"
+				class="wm-search-input"
+				placeholder="Search posts, wiki, pages..."
+				autocomplete="off"
+				spellcheck="false"
+				aria-label="Search posts, wiki, and pages"
+				autofocus
+			/>
+			<form method="dialog" class="wm-search-close-form">
+				<button type="submit" class="wm-btn wm-search-close" aria-label="Close search">
+					{closeIcon ? <Fragment set:html={closeIcon} /> : '×'}
+				</button>
+			</form>
+		</div>
+
+		<div class="wm-search-filters" role="group" aria-label="Filter results">
+			<div class="wm-search-sections" role="group" aria-label="Filter by section">
+				<button type="button" class="wm-btn wm-search-chip active" data-filter="all" aria-pressed="true">All</button>
+				<button type="button" class="wm-btn wm-search-chip" data-filter="posts" aria-pressed="false">Posts</button>
+				<button type="button" class="wm-btn wm-search-chip" data-filter="wiki" aria-pressed="false">Wiki</button>
+				<button type="button" class="wm-btn wm-search-chip" data-filter="pages" aria-pressed="false">Pages</button>
+			</div>
+
+			<div id="wm-search-facets" class="wm-search-facets" role="group" aria-label="Filter by tag or wiki category" hidden>
+				<select id="wm-search-tag" class="wm-search-select" aria-label="Filter by tag" hidden>
+					<option value="">Tag: All</option>
+				</select>
+				<select id="wm-search-category" class="wm-search-select" aria-label="Filter by wiki category" hidden>
+					<option value="">Category: All</option>
+				</select>
+				<button type="button" id="wm-search-clear" class="wm-btn wm-search-clear" hidden>Reset</button>
+			</div>
+		</div>
+
+		<div id="wm-search-results" class="wm-search-results">
+			<p class="wm-search-empty">Type to search across posts, wiki entries, and pages.</p>
+		</div>
+
+		<div class="wm-search-footer">
+			<div class="wm-search-hints" aria-hidden="true">
+				<span><kbd>↑</kbd><kbd>↓</kbd> navigate</span>
+				<span><kbd>↵</kbd> open</span>
+				<span><kbd>esc</kbd> close</span>
+			</div>
+			<span id="wm-search-status" class="wm-search-status" aria-live="polite"></span>
+		</div>
+	</dialog>
+)}

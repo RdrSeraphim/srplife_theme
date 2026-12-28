@@ -1,0 +1,19 @@
+---
+import { getCollection } from 'astro:content';
+import { themeConfig } from 'virtual:srplife/config';
+import HomeLayout from '../layouts/HomeLayout.astro';
+import { filterPublished, sortByDateDesc } from '../utils/content.ts';
+
+const pagerSize = themeConfig.pagination.pagerSize;
+const allPosts = sortByDateDesc(filterPublished(await getCollection('posts')));
+const totalPages = Math.max(1, Math.ceil(allPosts.length / pagerSize));
+const pagePosts = allPosts.slice(0, pagerSize);
+const nextUrl = totalPages > 1 ? '/page/2/' : undefined;
+---
+
+<HomeLayout
+	posts={pagePosts}
+	currentPage={1}
+	totalPages={totalPages}
+	nextUrl={nextUrl}
+/>

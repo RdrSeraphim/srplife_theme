@@ -1,0 +1,50 @@
+---
+import { getCollection } from 'astro:content';
+import { themeConfig } from 'virtual:srplife/config';
+import TagLayout from '../../../layouts/TagLayout.astro';
+import { filterPublished, sortByDateDesc, urlize } from '../../../utils/content.ts';
+
+export async function getStaticPaths() {
+	const pagerSize = themeConfig.pagination.pagerSize;
+	const posts = sortByDateDesc(filterPublished(await getCollection('posts')));
+	const tagMap = new Map<string, { name: string; posts: typeof posts }>();
+
+	for (const post of posts) {
+		for (const tag of post.data.t) {
+			const slug = urlize(tag);
+			const existing = tagMap.get(slug);
+			if (existing) {
+				existing.posts.push(post);
+			} else {
+				tagMap.set(slug, { name: tag, posts: [post] });
+			}
+		}
+	}
+
+	return [...tagMap.entries()].map(([slug, { name, posts: tagPosts }]) => {
+		const totalPages = Math.max(1, Math.ceil(tagPosts.length / pagerSize));
+		return {
+			params: { tag: slug },
+			props: {
+				tagName: name,
+				tagSlug: slug,
+				posts: tagPosts.slice(0, pagerSize),
+				currentPage: 1,
+				totalPages,
+				nextUrl: totalPages > 1 ? `/t/${slug}/page/2/` : undefined,
+			},
+		};
+	});
+}
+
+const { tagName, tagSlug, posts, currentPage, totalPages, nextUrl } = Astro.props;
+---
+
+<TagLayout
+	tagName={tagName}
+	tagSlug={tagSlug}
+	posts={posts}
+	currentPage={currentPage}
+	totalPages={totalPages}
+	nextUrl={nextUrl}
+/>

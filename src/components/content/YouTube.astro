@@ -1,0 +1,37 @@
+---
+interface Props {
+	id: string;
+	start?: number;
+	end?: number;
+	loop?: boolean;
+}
+const { id, start = 0, end = 0, loop = false } = Astro.props;
+const params = new URLSearchParams({
+	feature: 'oembed',
+	start: String(start),
+	end: String(end),
+	loop: loop ? '1' : '0',
+});
+const src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?${params.toString()}`;
+const hasCaption = Astro.slots.has('default');
+---
+
+<figure class={`kg-card kg-embed-card${hasCaption ? ' kg-card-hascaption' : ''}`}>
+	<iframe
+		width="200"
+		height="150"
+		src={src}
+		frameborder="0"
+		allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+		referrerpolicy="strict-origin-when-cross-origin"
+		allowfullscreen
+		title="YouTube video"
+	></iframe>
+	{hasCaption && (
+		<figcaption>
+			<p>
+				<span style="white-space: pre-wrap;"><slot /></span>
+			</p>
+		</figcaption>
+	)}
+</figure>

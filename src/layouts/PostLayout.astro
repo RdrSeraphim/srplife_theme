@@ -1,0 +1,142 @@
+---
+import { themeConfig } from 'virtual:srplife/config';
+import BaseLayout from './BaseLayout.astro';
+import SeriesBanner from '../components/SeriesBanner.astro';
+import Giscus from '../components/Giscus.astro';
+import {
+	formatDisplayDate,
+	formatIsoDate,
+	formatIsoDateTime,
+	urlize,
+	type PostEntry,
+} from '../utils/content.ts';
+import { optimizeContentHtml, optimizeLocalImage } from '../utils/images.ts';
+
+interface Props {
+	post: PostEntry;
+}
+
+const { post } = Astro.props;
+const permalink = new URL(`${post.data.slug}/`, themeConfig.baseURL).toString();
+const wmTitle = `~/${post.data.sourcePath}`;
+
+const cover = await optimizeLocalImage(post.data.cover, post.data.dirPath, 1200);
+const coverExternal =
+	post.data.cover && !cover
+		? post.data.cover.startsWith('http')
+			? post.data.cover
+			: post.data.cover.startsWith('/')
+				? post.data.cover
+				: `/${post.data.cover}`
+		: undefined;
+const coverAlt = post.data.cover_alt || post.data.title;
+
+let ogImage: string | undefined;
+if (cover) {
+	ogImage = new URL(cover.src, themeConfig.baseURL).toString();
+} else if (coverExternal) {
+	ogImage = coverExternal.startsWith('http')
+		? coverExternal
+		: new URL(coverExternal, themeConfig.baseURL).toString();
+}
+
+const optimizedHtml = await optimizeContentHtml(post.rendered?.html ?? '', post.data.dirPath);
+const firstTag = post.data.t[0];
+const extraTags = post.data.t.slice(1);
+---
+
+<BaseLayout
+	title={post.data.title}
+	description={post.data.description || post.data.summary}
+	bodyClass="posts"
+	ogType="article"
+	ogImage={ogImage}
+	publishedTime={formatIsoDateTime(post.data.date, post.data.dateRaw)}
+	tags={post.data.t}
+	isPage
+>
+	<div class="container">
+		<article class="wm-window h-entry" data-wm-title={wmTitle} data-pagefind-body>
+			<span data-pagefind-filter="search_section:posts" hidden></span>
+			{post.data.t.map((tag) => (
+				<span data-pagefind-filter={`t:${tag}`} hidden></span>
+			))}
+
+			<div class="wm-window-content">
+				<header class="post-header">
+					{cover ? (
+						<figure class="post-image">
+							<img
+								src={cover.src}
+								width={cover.width || undefined}
+								height={cover.height || undefined}
+								alt={coverAlt}
+							/>
+						</figure>
+					) : coverExternal ? (
+						<figure class="post-image">
+							<img src={coverExternal} alt={coverAlt} />
+						</figure>
+					) : null}
+
+					<div class="post-header-content">
+						<h1 class="post-title p-name">{post.data.title}</h1>
+						<section class="post-meta" data-pagefind-ignore>
+							<time class="post-date dt-published" datetime={formatIsoDate(post.data.date, post.data.dateRaw)}>
+								{formatDisplayDate(post.data.date, post.data.dateRaw)}
+							</time>
+							{firstTag && (
+								<>
+									{' '}in <a class="p-category" href={`/t/${urlize(firstTag)}/`}>{firstTag}</a>
+								</>
+							)}
+							{extraTags.length > 0 && (
+								<span class="additional-tags wm-btn">
+									+
+									<div class="more-tags">
+										{extraTags.map((tag) => (
+											<a href={`/t/${urlize(tag)}/`}>{tag}</a>
+										))}
+									</div>
+								</span>
+							)}
+							{' '}({post.data.readingTime} minute read)
+							{themeConfig.contentRepo && (
+								<>
+									{' '}
+									<a
+										href={`${themeConfig.contentRepo}/blob/main/${post.data.sourcePath}`}
+										class="post-src-link"
+									>
+										[src]
+									</a>
+								</>
+							)}
+						</section>
+						<SeriesBanner post={post} />
+						<a class="u-url" href={permalink} style="display:none;"></a>
+						<span class="p-author h-card" style="display:none;" data-pagefind-ignore>
+							{themeConfig.indieweb?.photoURL && (
+								<img
+									class="u-photo p-photo"
+									src={themeConfig.indieweb.photoURL}
+									alt={themeConfig.author}
+								/>
+							)}
+							<a class="u-url p-name" href={themeConfig.baseURL}>{themeConfig.author}</a>
+						</span>
+					</div>
+				</header>
+
+				<section class="gh-content e-content" set:html={optimizedHtml} />
+
+				<section class="webmentions-section" id="webmentions" style="display:none;" data-pagefind-ignore>
+					<h3 class="webmentions-heading">Elsewhere on the Web</h3>
+					<div id="webmentions-list"></div>
+				</section>
+
+				<Giscus />
+			</div>
+		</article>
+	</div>
+</BaseLayout>

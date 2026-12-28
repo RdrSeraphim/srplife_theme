@@ -1,0 +1,96 @@
+/* Reset & Base — Dark tiling WM theme */
+html {
+    box-sizing: border-box;
+    font-size: 16px;
+    color: var(--wm-text);
+    font-family: var(--font-sans);
+    font-size-adjust: from-font;
+    text-rendering: optimizeLegibility;
+    /* Background image bundled and optimized by Vite/Sharp */
+    background-attachment: fixed;
+    background-image: url("/images/gate_mocha.jpg");
+    background-position: 50%;
+}
+
+*,
+*:before,
+*:after {
+    box-sizing: inherit;
+}
+
+body {
+    margin: 0;
+    padding: 48px 20px 20px 20px;
+    /* Top padding for system bar */
+    min-height: 100vh;
+}
+
+figure {
+    margin: 0;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+a {
+    color: var(--wm-accent);
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+/* Thin modern scrollbars — dark theme */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--cm-mantle);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--cm-surface2);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--cm-overlay0);
+}
+
+/* Firefox scrollbar */
+* {
+    scrollbar-width: thin;
+    scrollbar-color: var(--cm-surface2) var(--cm-mantle);
+}
+
+/* Tables — dark flat */
+table {
+    background-color: var(--cm-surface0);
+    border: 1px solid var(--cm-surface2);
+    color: var(--wm-text);
+}
+
+thead {
+    text-align: center;
+    background-color: var(--cm-surface1);
+    border-bottom: 1px solid var(--cm-surface2);
+}
+
+tbody tr td {
+    padding: 10px;
+    border-bottom: 1px solid var(--cm-surface0);
+}
+
+tbody tr:hover td {
+    background-color: var(--cm-surface1);
+}
+
+hr {
+    border: none;
+    border-top: 1px solid var(--cm-surface0);
+}

@@ -1,0 +1,57 @@
+---
+import { themeConfig } from 'virtual:srplife/config';
+import BaseLayout from './BaseLayout.astro';
+import type { PageEntry } from '../utils/content.ts';
+import { optimizeContentHtml } from '../utils/images.ts';
+
+interface Props {
+	page: PageEntry;
+}
+
+const { page } = Astro.props;
+const wmTitle = `~/${page.data.sourcePath}`;
+const optimizedHtml = await optimizeContentHtml(page.rendered?.html ?? '', page.data.dirPath);
+---
+
+<BaseLayout
+	title={page.data.title}
+	description={page.data.description || page.data.summary}
+	bodyClass="pages"
+	isPage
+>
+	<div class="container">
+		<article class="wm-window" data-wm-title={wmTitle} data-pagefind-body>
+			<span data-pagefind-filter="search_section:pages" hidden></span>
+
+			<div class="wm-window-content">
+				{page.data.show_title_and_feature_image && (
+					<header class="post-header">
+						<h1 class="post-title">{page.data.title}</h1>
+						{page.data.feature_image && (
+							<figure class="post-image">
+								<img
+									src={page.data.feature_image}
+									alt={page.data.feature_image_alt || page.data.title}
+									style="width: 100%; height: auto; margin: 20px 0;"
+								/>
+							</figure>
+						)}
+					</header>
+				)}
+
+				<section class="gh-content" set:html={optimizedHtml} />
+
+				{themeConfig.contentRepo && (
+					<div class="post-meta" style="margin-top: 20px;" data-pagefind-ignore>
+						<a
+							href={`${themeConfig.contentRepo}/blob/main/${page.data.sourcePath}`}
+							class="post-src-link"
+						>
+							[src]
+						</a>
+					</div>
+				)}
+			</div>
+		</article>
+	</div>
+</BaseLayout>

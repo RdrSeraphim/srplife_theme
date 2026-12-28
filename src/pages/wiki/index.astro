@@ -1,0 +1,19 @@
+---
+import { getCollection } from 'astro:content';
+import { themeConfig } from 'virtual:srplife/config';
+import WikiListLayout from '../../layouts/WikiListLayout.astro';
+import { filterPublished, sortByTitleAsc } from '../../utils/content.ts';
+
+const pagerSize = themeConfig.pagination.pagerSize;
+const entries = sortByTitleAsc(filterPublished(await getCollection('wiki')));
+const totalPages = Math.max(1, Math.ceil(entries.length / pagerSize));
+const pageEntries = entries.slice(0, pagerSize);
+const nextUrl = totalPages > 1 ? '/wiki/page/2/' : undefined;
+---
+
+<WikiListLayout
+	entries={pageEntries}
+	currentPage={1}
+	totalPages={totalPages}
+	nextUrl={nextUrl}
+/>

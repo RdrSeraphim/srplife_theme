@@ -1,0 +1,34 @@
+---
+import { formatDisplayDate, formatIsoDate, urlize, type WikiEntry } from '../utils/content.ts';
+
+interface Props {
+	entries: WikiEntry[];
+}
+
+const { entries } = Astro.props;
+---
+
+{entries.length > 0 ? (
+	entries.map((entry) => {
+		const firstCat = entry.data.category[0];
+		return (
+			<article class="wiki-list-item h-entry">
+				<a href={`/wiki/${entry.data.slug}/`} class="wiki-entry-title p-name u-url">
+					{entry.data.title}
+				</a>
+				<div class="wiki-entry-meta">
+					<time class="dt-updated" datetime={formatIsoDate(entry.data.lastmod, entry.data.lastmodRaw)}>
+						{formatDisplayDate(entry.data.lastmod, entry.data.lastmodRaw)}
+					</time>
+					{firstCat && (
+						<>
+							{' '}in <a href={`/wiki/category/${urlize(firstCat)}/`}>{firstCat}</a>
+						</>
+					)}
+				</div>
+			</article>
+		);
+	})
+) : (
+	<p class="wiki-empty">No entries yet.</p>
+)}

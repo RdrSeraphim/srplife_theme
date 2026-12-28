@@ -1,0 +1,19 @@
+---
+interface Props {
+	caption?: string;
+}
+const { caption } = Astro.props;
+---
+
+<figure class={`kg-card kg-gallery-card kg-width-wide${caption ? ' kg-card-hascaption' : ''}`}>
+	<div class="kg-gallery-container">
+		<slot />
+	</div>
+	{caption && (
+		<figcaption>
+			<p>
+				<span style="white-space: pre-wrap;">{caption}</span>
+			</p>
+		</figcaption>
+	)}
+</figure>

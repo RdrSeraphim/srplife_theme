@@ -1,0 +1,24 @@
+---
+import { getCollection } from 'astro:content';
+
+interface Props {
+	slug: string;
+}
+
+const { slug } = Astro.props;
+const entries = await getCollection('wiki');
+const entry = entries.find((e) => e.data.slug === slug);
+const summary = entry ? entry.data.rawSummary || entry.data.summary : '';
+---
+
+{entry ? (
+	<span class="wiki-ref" tabindex="0">
+		<slot>{entry.data.title}</slot>
+		<span class="wiki-ref-tooltip">
+			<span class="wiki-ref-summary">{summary}</span>{' '}
+			<a class="wiki-ref-more post-src-link" href={`/wiki/${entry.data.slug}/`}>[read more]</a>
+		</span>
+	</span>
+) : (
+	<slot>{slug}</slot>
+)}

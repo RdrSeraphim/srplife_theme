@@ -1,0 +1,70 @@
+---
+import { themeConfig } from 'virtual:srplife/config';
+import Head from '../components/Head.astro';
+import HCard from '../components/HCard.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import SearchDialog from '../components/SearchDialog.astro';
+
+interface Props {
+	title?: string;
+	description?: string;
+	bodyClass?: string;
+	ogType?: 'website' | 'article';
+	ogImage?: string;
+	publishedTime?: string;
+	tags?: string[];
+	isHome?: boolean;
+	isPage?: boolean;
+}
+
+const {
+	title,
+	description,
+	bodyClass = '',
+	ogType = 'website',
+	ogImage,
+	publishedTime,
+	tags = [],
+	isHome = false,
+	isPage = false,
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang={themeConfig.locale || 'en'}>
+	<head>
+		<Head
+			title={title}
+			description={description}
+			ogType={ogType}
+			ogImage={ogImage}
+			publishedTime={publishedTime}
+			tags={tags}
+			isHome={isHome}
+			isPage={isPage}
+		/>
+	</head>
+
+	<body class={bodyClass}>
+		<HCard />
+		<Header title={title} />
+
+		<div class="viewport">
+			<slot />
+			<Footer />
+		</div>
+
+		<SearchDialog />
+
+		<script>
+			import '../scripts/system-bar.ts';
+			import '../scripts/wikiref.ts';
+			import '../scripts/gallery.ts';
+			import '../scripts/post-utils.ts';
+			import '../scripts/sidenotes.ts';
+			import '../scripts/webmentions.ts';
+			import '../scripts/search.ts';
+		</script>
+	</body>
+</html>

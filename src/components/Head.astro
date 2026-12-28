@@ -1,0 +1,96 @@
+---
+import { themeConfig } from 'virtual:srplife/config';
+import '../styles/main.css';
+
+interface Props {
+	title?: string;
+	description?: string;
+	canonicalURL?: string;
+	ogType?: 'website' | 'article';
+	ogImage?: string;
+	publishedTime?: string;
+	tags?: string[];
+	isHome?: boolean;
+	isPage?: boolean;
+}
+
+const {
+	title,
+	description,
+	canonicalURL,
+	ogType = 'website',
+	ogImage,
+	publishedTime,
+	tags = [],
+	isHome = false,
+	isPage = false,
+} = Astro.props;
+
+const pageTitle = isHome
+	? themeConfig.title
+	: isPage
+		? title || themeConfig.title
+		: title
+			? `${title} - ${themeConfig.title}`
+			: themeConfig.title;
+
+const metaDescription = (description || themeConfig.description || '').trim();
+const resolvedUrl = canonicalURL || new URL(Astro.url.pathname, themeConfig.baseURL).toString();
+const ogLocale = (themeConfig.locale || 'en-US').replace(/-/g, '_');
+const twitterHandle = themeConfig.social.twitter
+	? themeConfig.social.twitter.startsWith('@')
+		? themeConfig.social.twitter
+		: `@${themeConfig.social.twitter}`
+	: undefined;
+---
+
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>{pageTitle}</title>
+{metaDescription && <meta name="description" content={metaDescription} data-pagefind-meta="summary[content]" />}
+<meta name="theme-color" content="#CBA6F7" />
+<link rel="canonical" href={resolvedUrl} />
+
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+<link rel="manifest" href="/site.webmanifest" />
+
+{themeConfig.webmention && (
+	<>
+		<link rel="webmention" href={themeConfig.webmention.webmentionURL} />
+		<link rel="pingback" href={themeConfig.webmention.pingbackURL} />
+	</>
+)}
+
+<link
+	rel="alternate"
+	type="application/rss+xml"
+	href={new URL('feed.xml', themeConfig.baseURL).toString()}
+	title={`${themeConfig.title} - RSS`}
+/>
+
+<!-- OpenGraph -->
+<meta property="og:url" content={resolvedUrl} />
+<meta property="og:site_name" content={themeConfig.title} />
+<meta property="og:title" content={title || themeConfig.title} data-pagefind-meta="title[content]" />
+{metaDescription && <meta property="og:description" content={metaDescription} />}
+<meta property="og:locale" content={ogLocale} />
+{ogImage && <meta property="og:image" content={ogImage} />}
+<meta property="og:type" content={ogType} />
+{ogType === 'article' && publishedTime && (
+	<>
+		<meta property="og:pubdate" content={publishedTime} />
+		<meta property="article:published_time" content={publishedTime} />
+	</>
+)}
+{ogType === 'article' && tags.slice(0, 6).map((tag) => (
+	<meta property="article:tag" content={tag} />
+))}
+
+<!-- Twitter Cards -->
+<meta name="twitter:card" content={ogImage ? 'summary_large_image' : 'summary'} />
+{ogImage && <meta name="twitter:image" content={ogImage} />}
+<meta name="twitter:title" content={title || themeConfig.title} />
+{metaDescription && <meta name="twitter:description" content={metaDescription} />}
+{twitterHandle && <meta name="twitter:site" content={twitterHandle} />}

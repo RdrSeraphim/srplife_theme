@@ -1,0 +1,20 @@
+---
+interface Props {
+	currentPage: number;
+	totalPages: number;
+	prevUrl?: string;
+	nextUrl?: string;
+}
+
+const { currentPage, totalPages, prevUrl, nextUrl } = Astro.props;
+---
+
+<nav class="pagination" role="navigation">
+	{prevUrl && (
+		<a class="newer-posts" href={prevUrl}>← Newer Posts</a>
+	)}
+	<span class="page-number">Page {currentPage} of {totalPages}</span>
+	{nextUrl && (
+		<a class="older-posts" href={nextUrl}>Older Posts →</a>
+	)}
+</nav>

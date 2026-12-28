@@ -1,0 +1,14 @@
+{
+    "name": "srplife-example-site",
+    "private": true,
+    "type": "module",
+    "scripts": {
+        "dev": "astro dev --port 8787",
+        "build": "astro build && npx pagefind --site dist",
+        "preview": "astro preview --port 8787",
+        "check": "astro check"
+    },
+    "dependencies": {
+        "srplife-theme": "file:.."
+    }
+}

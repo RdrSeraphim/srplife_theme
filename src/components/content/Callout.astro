@@ -1,0 +1,13 @@
+---
+interface Props {
+	emoji?: string;
+}
+const { emoji } = Astro.props;
+---
+
+<div class="kg-card kg-callout-card kg-callout-card-grey">
+	{emoji && <div class="kg-callout-emoji">{emoji}</div>}
+	<div class="kg-callout-content">
+		<slot />
+	</div>
+</div>

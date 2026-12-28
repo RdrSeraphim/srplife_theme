@@ -1,0 +1,36 @@
+---
+import { getCollection } from 'astro:content';
+import { themeConfig } from 'virtual:srplife/config';
+import HomeLayout from '../../layouts/HomeLayout.astro';
+import { filterPublished, sortByDateDesc } from '../../utils/content.ts';
+
+export async function getStaticPaths() {
+	const pagerSize = themeConfig.pagination.pagerSize;
+	const allPosts = sortByDateDesc(filterPublished(await getCollection('posts')));
+	const totalPages = Math.max(1, Math.ceil(allPosts.length / pagerSize));
+	const paths = [];
+	for (let p = 2; p <= totalPages; p++) {
+		paths.push({
+			params: { page: String(p) },
+			props: {
+				posts: allPosts.slice((p - 1) * pagerSize, p * pagerSize),
+				currentPage: p,
+				totalPages,
+				prevUrl: p === 2 ? '/' : `/page/${p - 1}/`,
+				nextUrl: p < totalPages ? `/page/${p + 1}/` : undefined,
+			},
+		});
+	}
+	return paths;
+}
+
+const { posts, currentPage, totalPages, prevUrl, nextUrl } = Astro.props;
+---
+
+<HomeLayout
+	posts={posts}
+	currentPage={currentPage}
+	totalPages={totalPages}
+	prevUrl={prevUrl}
+	nextUrl={nextUrl}
+/>

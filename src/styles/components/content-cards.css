@@ -1,0 +1,312 @@
+/* Generic Card Spacing */
+.kg-card {
+    margin-bottom: 1.5em;
+}
+
+/* Bookmark Card — dark flat */
+.kg-bookmark-card {
+    width: 100%;
+    background: var(--cm-surface0);
+    border: 1px solid var(--cm-surface2);
+    margin-bottom: 1.5em;
+}
+
+.kg-bookmark-container {
+    display: flex;
+    text-decoration: none;
+    color: var(--cm-text);
+    min-height: 148px;
+}
+
+.kg-bookmark-content {
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+    justify-content: start;
+    align-items: start;
+    padding: 20px;
+}
+
+.kg-bookmark-title {
+    font-size: 1.1rem;
+    line-height: 1.3em;
+    font-weight: 600;
+    margin-bottom: 5px;
+    color: var(--cm-text);
+}
+
+.kg-bookmark-description {
+    font-size: 0.9rem;
+    line-height: 1.4em;
+    margin-bottom: 5px;
+    color: var(--cm-subtext0);
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.kg-bookmark-metadata {
+    display: flex;
+    align-items: center;
+    font-size: 0.8rem;
+    color: var(--cm-overlay1);
+    margin-top: auto;
+}
+
+.kg-bookmark-icon {
+    width: 22px;
+    height: 22px;
+    margin-right: 8px;
+}
+
+.kg-bookmark-author {
+    margin-right: 8px;
+}
+
+.kg-bookmark-publisher {
+    font-weight: 600;
+}
+
+.kg-bookmark-thumbnail {
+    position: relative;
+    min-width: 33%;
+    max-height: 100%;
+    object-fit: cover;
+}
+
+/* Gallery */
+.kg-gallery-container {
+    display: flex;
+    flex-direction: column;
+    max-width: 1040px;
+}
+
+.kg-gallery-row {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+}
+
+.kg-gallery-image img {
+    display: block;
+    margin: 0;
+    width: 100%;
+    height: 100%;
+}
+
+/* Widths */
+.kg-width-wide {
+    width: 100%;
+}
+
+.kg-width-full {
+    width: 100%;
+}
+
+/* Callout Card — dark flat */
+.kg-callout-card {
+    display: flex;
+    gap: 16px;
+    padding: 20px;
+    margin-bottom: 1.5em;
+    border-radius: 0;
+    background-color: var(--cm-surface0);
+    color: var(--cm-text);
+    border: 1px solid var(--cm-surface2);
+}
+
+.kg-callout-card-grey {
+    background-color: var(--cm-mantle);
+    color: var(--cm-text);
+    border: 1px solid var(--cm-surface0);
+}
+
+.kg-callout-card-grey a {
+    color: var(--cm-mauve);
+    text-decoration: underline;
+}
+
+.kg-callout-emoji {
+    font-size: 1.5rem;
+    line-height: 1;
+}
+
+.kg-callout-text {
+    flex: 1;
+    font-size: 1rem;
+    line-height: 1.5;
+}
+
+.kg-callout-content > :first-child {
+    margin-top: 0;
+}
+
+.kg-callout-content > :last-child {
+    margin-bottom: 0;
+}
+
+/* Toggle Card — dark flat */
+.kg-toggle-card {
+    background-color: var(--cm-surface0);
+    margin-bottom: 1.5em;
+    border: 1px solid var(--cm-surface2);
+    padding: 16px;
+}
+
+.kg-toggle-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    font-weight: bold;
+    color: var(--cm-text);
+}
+
+.kg-toggle-card-icon {
+    width: 24px;
+    height: 24px;
+}
+
+.kg-toggle-content {
+    margin-top: 16px;
+    background-color: var(--cm-mantle);
+    border: 1px solid var(--cm-surface0);
+    padding: 16px;
+    color: var(--cm-subtext1);
+}
+
+/* File Card — dark flat */
+.kg-file-card {
+    margin-bottom: 1.5em;
+}
+
+.kg-file-card-container {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+    background-color: var(--cm-surface0);
+    color: var(--cm-text);
+    border: 1px solid var(--cm-surface2);
+    padding: 16px;
+    transition: background-color 0.1s ease;
+}
+
+.kg-file-card-container:hover {
+    background-color: var(--cm-surface1);
+}
+
+.kg-file-card-container:active {
+    background-color: var(--cm-surface2);
+}
+
+.kg-file-card-contents {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.kg-file-card-title {
+    font-weight: bold;
+    font-size: 1.1rem;
+}
+
+.kg-file-card-caption {
+    font-size: 0.9rem;
+    color: var(--cm-subtext0);
+}
+
+.kg-file-card-metadata {
+    font-size: 0.8rem;
+    color: var(--cm-overlay1);
+}
+
+.kg-file-card-icon {
+    width: 32px;
+    height: 32px;
+    margin-left: 16px;
+}
+
+/* Embed Card — dark flat */
+.kg-embed-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    margin-bottom: 1.5em;
+    background-color: var(--cm-surface0);
+    border: 1px solid var(--cm-surface2);
+    padding: 10px;
+}
+
+.kg-embed-card iframe {
+    border: 1px solid var(--cm-surface1);
+    width: 100%;
+}
+
+.kg-embed-card iframe[src*="youtube"],
+.kg-embed-card iframe[src*="vimeo"] {
+    aspect-ratio: 4 / 3;
+    height: auto;
+}
+
+.kg-image-card,
+.kg-gallery-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    background-color: var(--cm-surface0);
+    border: 1px solid var(--cm-surface2);
+    padding: 10px;
+    width: fit-content;
+    margin: 0 auto;
+    margin-bottom: 1.5em;
+}
+
+.kg-gallery-image {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    padding: 10px;
+}
+
+.kg-gallery-image:not(:first-of-type) {
+    margin: 0;
+}
+
+/* Captions */
+figcaption {
+    font-size: 0.8rem;
+    color: var(--cm-overlay1);
+    text-align: center;
+    font-style: italic;
+    max-width: 45rem;
+}
+
+.kg-embed-card figcaption p,
+.kg-image-card figcaption,
+.kg-gallery-card figcaption p {
+    margin-bottom: 0.5rem;
+}
+
+.kg-image-card figcaption {
+    margin-top: 0.8rem;
+}
+
+.kg-gallery-card figcaption p {
+    margin-bottom: 0.5rem;
+    margin-top: 0.4rem;
+}
+
+.kg-card img {
+    border: 1px solid var(--cm-surface1);
+}
+
+.kg-gallery-card,
+.kg-image-card {
+    --gap: 0rem !important;
+}

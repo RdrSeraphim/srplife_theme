@@ -1,0 +1,24 @@
+/* Shiki syntax highlighting integration (catppuccin-mocha token colors emitted inline) */
+pre.astro-code {
+    background-color: var(--cm-mantle) !important;
+    color: var(--cm-text);
+    border: 1px solid var(--cm-mauve);
+    padding: 1em;
+    margin: 1.5em 0;
+    overflow-x: auto;
+    font-family: var(--font-mono);
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+pre.astro-code code {
+    font-family: var(--font-mono);
+    background: transparent;
+    padding: 0;
+    border: none;
+}
+
+pre.astro-code,
+pre.astro-code span {
+    font-style: normal !important;
+}

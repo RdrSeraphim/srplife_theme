@@ -1,0 +1,62 @@
+/* Series Status-Bar Strip */
+.series-strip {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    background: var(--cm-mantle);
+    border: 1px solid var(--cm-surface1);
+    padding: 8px 12px;
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    margin: 12px 0 0;
+}
+
+.series-strip-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.series-badge {
+    background: var(--cm-surface0);
+    color: var(--cm-mauve);
+    border: 1px solid var(--cm-mauve);
+    padding: 1px 6px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+}
+
+.series-name {
+    color: var(--cm-text);
+    font-weight: 500;
+    text-decoration: none;
+}
+
+a.series-name:hover {
+    color: var(--cm-mauve);
+    text-decoration: underline;
+}
+
+.series-count {
+    color: var(--cm-overlay1);
+}
+
+.series-strip-nav {
+    display: flex;
+    gap: 6px;
+}
+
+.series-strip-nav .wm-btn {
+    padding: 3px 9px;
+    font-size: 0.78rem;
+    text-decoration: none;
+}
+
+.series-strip-nav .wm-btn.disabled {
+    opacity: 0.4;
+    pointer-events: none;
+}

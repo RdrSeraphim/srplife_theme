@@ -1,0 +1,16 @@
+---
+interface Props {
+	images?: Array<{ src: string; alt?: string }>;
+}
+const { images = [] } = Astro.props;
+---
+
+<div class="kg-gallery-row">
+	{images.length > 0
+		? images.map((img) => (
+				<div class="kg-gallery-image" style="flex: 1 1 0%;">
+					<img src={img.src} alt={img.alt ?? ''} loading="lazy" />
+				</div>
+			))
+		: <slot />}
+</div>

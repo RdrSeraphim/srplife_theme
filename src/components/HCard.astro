@@ -1,0 +1,33 @@
+---
+import { themeConfig } from 'virtual:srplife/config';
+const indieweb = themeConfig.indieweb;
+---
+
+{indieweb && (
+	<div style="display: none" class="h-card vcard" data-pagefind-ignore>
+		{indieweb.fullName && <span class="p-name fn">{indieweb.fullName}</span>}
+		{indieweb.honorificPrefix && <span class="p-honorific-prefix title">{indieweb.honorificPrefix}</span>}
+		{indieweb.givenName && <span class="p-given-name given-name">{indieweb.givenName}</span>}
+		{indieweb.additionalName && <span class="p-additional-name">{indieweb.additionalName}</span>}
+		{indieweb.familyName && <span class="p-family-name family-name">{indieweb.familyName}</span>}
+		{indieweb.nicknames.map((nick) => (
+			<span class="p-nickname nickname">{nick}</span>
+		))}
+		{indieweb.jobTitle && <span class="p-job-title title">{indieweb.jobTitle}</span>}
+		{indieweb.photoURL && <img class="u-photo photo" src={indieweb.photoURL} alt={indieweb.fullName || ''} />}
+		<a class="u-url url" rel="me" href="/"></a>
+		{indieweb.urls.map((url) => (
+			<a class="u-url url" rel="me" href={url}></a>
+		))}
+		{indieweb.emails.map((email) => (
+			<a class="u-email email" href={`mailto:${email}`}>{email}</a>
+		))}
+		{indieweb.note && <span class="p-note note">{indieweb.note}</span>}
+		<div class="p-adr h-adr">
+			{indieweb.region && <span class="p-region" title={indieweb.regionFull}>{indieweb.region}</span>}
+			{indieweb.country && <span class="p-country-name">{indieweb.country}</span>}
+		</div>
+		{indieweb.birthday && <time class="dt-bday">{indieweb.birthday}</time>}
+		{indieweb.sex && <span class="p-sex p-gender-identity">{indieweb.sex}</span>}
+	</div>
+)}
