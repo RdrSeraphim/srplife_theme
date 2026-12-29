@@ -4,6 +4,12 @@ All notable changes to this project will be documented in this file.
 
 This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [6.0.2](https://github.com/RdrSeraphim/srplife_theme/compare/v6.0.1..v6.0.2) - 2026-12-29
+
+### 🔧 Fixes
+
+- Rss xsl styling and broken links to the indieweb pfp ([5522dfc](https://github.com/RdrSeraphim/srplife_theme/commit/5522dfc2c20e2f4984762e6e510e89939fb38a18))
+
 ## [6.0.1](https://github.com/RdrSeraphim/srplife_theme/compare/v6.0.0..v6.0.1) - 2026-12-29
 
 ### 🔧 Fixes
