@@ -73,7 +73,6 @@ export default defineConfig({
 				jobTitle: 'Reader (minor clergy), Software Engineer',
 				nicknames: ['srp', 'xsrp', 'SeraphimRP', 'RdrSeraphim'],
 				note: "I'm a reader in the Orthodox Church in America, specializing in rubrics and choir ministry (countertenor). I live in the world as a software engineer. Blessed to be a husband and dad of two.",
-				photoURL: 'https://srp.life/images/me.jpg',
 				region: 'MI',
 				regionFull: 'Michigan',
 				sex: 'Male',

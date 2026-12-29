@@ -41,6 +41,8 @@ if (cover) {
 }
 
 const optimizedHtml = await optimizeContentHtml(post.rendered?.html ?? '', post.data.dirPath);
+const profileImg = await optimizeLocalImage(themeConfig.profileImage, 'public', 600);
+const authorPhotoSrc = profileImg?.src || themeConfig.indieweb?.photoURL;
 const firstTag = post.data.t[0];
 const extraTags = post.data.t.slice(1);
 ---
@@ -118,11 +120,16 @@ const extraTags = post.data.t.slice(1);
 						<SeriesBanner post={post} />
 						<a class="u-url" href={permalink} style="display:none;"></a>
 						<span class="p-author h-card" style="display:none;" data-pagefind-ignore>
-							{themeConfig.indieweb?.photoURL && (
+							{authorPhotoSrc && (
 								<img
 									class="u-photo p-photo"
-									src={themeConfig.indieweb.photoURL}
+									src={authorPhotoSrc}
+									width={profileImg?.width || undefined}
+									height={profileImg?.height || undefined}
 									alt={themeConfig.author}
+									loading="lazy"
+									decoding="async"
+									{...(import.meta.env.DEV && profileImg ? { 'data-image-component': 'true' } : {})}
 								/>
 							)}
 							<a class="u-url p-name" href={themeConfig.baseURL}>{themeConfig.author}</a>

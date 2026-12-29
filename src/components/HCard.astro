@@ -1,6 +1,10 @@
 ---
 import { themeConfig } from 'virtual:srplife/config';
+import { optimizeLocalImage } from '../utils/images.ts';
+
 const indieweb = themeConfig.indieweb;
+const profileImg = await optimizeLocalImage(themeConfig.profileImage, 'public', 600);
+const photoSrc = profileImg?.src || indieweb?.photoURL;
 ---
 
 {indieweb && (
@@ -14,7 +18,18 @@ const indieweb = themeConfig.indieweb;
 			<span class="p-nickname nickname">{nick}</span>
 		))}
 		{indieweb.jobTitle && <span class="p-job-title title">{indieweb.jobTitle}</span>}
-		{indieweb.photoURL && <img class="u-photo photo" src={indieweb.photoURL} alt={indieweb.fullName || ''} />}
+		{photoSrc && (
+			<img
+				class="u-photo photo"
+				src={photoSrc}
+				width={profileImg?.width || undefined}
+				height={profileImg?.height || undefined}
+				alt={indieweb.fullName || ''}
+				loading="lazy"
+				decoding="async"
+				{...(import.meta.env.DEV && profileImg ? { 'data-image-component': 'true' } : {})}
+			/>
+		)}
 		<a class="u-url url" rel="me" href="/"></a>
 		{indieweb.urls.map((url) => (
 			<a class="u-url url" rel="me" href={url}></a>

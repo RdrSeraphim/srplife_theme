@@ -22,7 +22,7 @@ export interface RssOptions {
 export function buildRssXml(opts: RssOptions): string {
 	const baseURL = opts.config.baseURL.replace(/\/+$/, '') + '/';
 	const feedURL = new URL(opts.feedPath.replace(/^\/+/, ''), baseURL).toString();
-	const xslURL = new URL('rss-style.xsl', baseURL).toString();
+	const xslURL = '/rss-style.xsl';
 	const lastBuild =
 		opts.posts.length > 0 ? formatRssDate(opts.posts[0].data.date) : formatRssDate(new Date());
 
