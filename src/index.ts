@@ -39,8 +39,8 @@ export function srplifeTheme(userConfig: ThemeConfigInput): AstroIntegration {
 			'astro:config:setup': ({ config: astroConfig, updateConfig, injectRoute }) => {
 				const siteRoot = fileURLToPath(astroConfig.root);
 				const outDir = fileURLToPath(astroConfig.outDir);
-				const wikiDir = path.join(siteRoot, 'src/content/wiki');
-				const contentDir = path.join(siteRoot, 'src/content');
+				const contentDir = path.join(siteRoot, config.contentDir);
+				const wikiDir = path.join(contentDir, 'wiki');
 
 				const vitePlugin = {
 					name: 'srplife-theme-virtual',

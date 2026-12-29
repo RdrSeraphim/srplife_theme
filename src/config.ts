@@ -72,6 +72,7 @@ export const ThemeConfigSchema = z.object({
 	copyright: z.string().default(''),
 	baseURL: z.string().default('http://localhost:8787/'),
 	profileImage: z.string().optional(),
+	contentDir: z.string().default('src/content'),
 	contentRepo: z.string().optional(),
 	enableGitInfo: z.boolean().default(true),
 	pagination: z
