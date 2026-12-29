@@ -4,6 +4,12 @@ All notable changes to this project will be documented in this file.
 
 This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [6.1.0](https://github.com/RdrSeraphim/srplife_theme/compare/v6.0.3..v6.1.0) - 2026-12-29
+
+### 🚀 Features
+
+- Further optimizations ([c569502](https://github.com/RdrSeraphim/srplife_theme/commit/c5695024d673dacbf4c622768574126f1815561e))
+
 ## [6.0.3](https://github.com/RdrSeraphim/srplife_theme/compare/v6.0.2..v6.0.3) - 2026-12-29
 
 ### 🔧 Fixes
