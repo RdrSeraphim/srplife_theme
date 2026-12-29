@@ -1,48 +1,118 @@
-/* Ioskeley Mono SemiCondensed — active weights only (bundled via Vite) */
+/* Metric-matched fallback to minimize font-swap CLS (IoskeleyMono adv_n=540/1000, ascent=965, descent=-285) */
+@font-face {
+  font-family: 'Ioskeley Fallback';
+  src: local('Liberation Mono'), local('DejaVu Sans Mono'), local('Consolas'), local('Menlo'), local('Courier New');
+  size-adjust: 90%;
+  ascent-override: 107.22%;
+  descent-override: 31.67%;
+  line-gap-override: 0%;
+}
+
+/* Ioskeley Mono SemiCondensed — active weights subsetted into ext + latin */
 @font-face {
   font-family: 'Ioskeley Mono SemiCondensed';
-  src: url('../assets/fonts/IoskeleyMono-SemiCondensed.woff2') format('woff2');
+  src: url('../assets/fonts/IoskeleyMono-SemiCondensed-ext.woff2') format('woff2');
   font-weight: 400;
   font-style: normal;
   font-display: swap;
+  unicode-range: U+0100-02AF, U+0370-03FF, U+0400-04FF, U+1D00-1DBF, U+1E00-1FFF, U+2800-28FF;
 }
 
 @font-face {
   font-family: 'Ioskeley Mono SemiCondensed';
-  src: url('../assets/fonts/IoskeleyMono-SemiCondensedItalic.woff2') format('woff2');
+  src: url('../assets/fonts/IoskeleyMono-SemiCondensed-latin.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2139, U+2190-21FF, U+2212, U+2215, U+2588, U+2630, U+26A0, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Ioskeley Mono SemiCondensed';
+  src: url('../assets/fonts/IoskeleyMono-SemiCondensedItalic-ext.woff2') format('woff2');
   font-weight: 400;
   font-style: italic;
   font-display: swap;
+  unicode-range: U+0100-02AF, U+0370-03FF, U+0400-04FF, U+1D00-1DBF, U+1E00-1FFF, U+2800-28FF;
 }
 
 @font-face {
   font-family: 'Ioskeley Mono SemiCondensed';
-  src: url('../assets/fonts/IoskeleyMono-SemiCondensedMedium.woff2') format('woff2');
+  src: url('../assets/fonts/IoskeleyMono-SemiCondensedItalic-latin.woff2') format('woff2');
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2139, U+2190-21FF, U+2212, U+2215, U+2588, U+2630, U+26A0, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Ioskeley Mono SemiCondensed';
+  src: url('../assets/fonts/IoskeleyMono-SemiCondensedMedium-ext.woff2') format('woff2');
   font-weight: 500;
   font-style: normal;
   font-display: swap;
+  unicode-range: U+0100-02AF, U+0370-03FF, U+0400-04FF, U+1D00-1DBF, U+1E00-1FFF, U+2800-28FF;
 }
 
 @font-face {
   font-family: 'Ioskeley Mono SemiCondensed';
-  src: url('../assets/fonts/IoskeleyMono-SemiCondensedSemiBold.woff2') format('woff2');
+  src: url('../assets/fonts/IoskeleyMono-SemiCondensedMedium-latin.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2139, U+2190-21FF, U+2212, U+2215, U+2588, U+2630, U+26A0, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Ioskeley Mono SemiCondensed';
+  src: url('../assets/fonts/IoskeleyMono-SemiCondensedSemiBold-ext.woff2') format('woff2');
   font-weight: 600;
   font-style: normal;
   font-display: swap;
+  unicode-range: U+0100-02AF, U+0370-03FF, U+0400-04FF, U+1D00-1DBF, U+1E00-1FFF, U+2800-28FF;
 }
 
 @font-face {
   font-family: 'Ioskeley Mono SemiCondensed';
-  src: url('../assets/fonts/IoskeleyMono-SemiCondensedBold.woff2') format('woff2');
+  src: url('../assets/fonts/IoskeleyMono-SemiCondensedSemiBold-latin.woff2') format('woff2');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2139, U+2190-21FF, U+2212, U+2215, U+2588, U+2630, U+26A0, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Ioskeley Mono SemiCondensed';
+  src: url('../assets/fonts/IoskeleyMono-SemiCondensedBold-ext.woff2') format('woff2');
   font-weight: 700;
   font-style: normal;
   font-display: swap;
+  unicode-range: U+0100-02AF, U+0370-03FF, U+0400-04FF, U+1D00-1DBF, U+1E00-1FFF, U+2800-28FF;
 }
 
 @font-face {
   font-family: 'Ioskeley Mono SemiCondensed';
-  src: url('../assets/fonts/IoskeleyMono-SemiCondensedBoldItalic.woff2') format('woff2');
+  src: url('../assets/fonts/IoskeleyMono-SemiCondensedBold-latin.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2139, U+2190-21FF, U+2212, U+2215, U+2588, U+2630, U+26A0, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Ioskeley Mono SemiCondensed';
+  src: url('../assets/fonts/IoskeleyMono-SemiCondensedBoldItalic-ext.woff2') format('woff2');
   font-weight: 700;
   font-style: italic;
   font-display: swap;
+  unicode-range: U+0100-02AF, U+0370-03FF, U+0400-04FF, U+1D00-1DBF, U+1E00-1FFF, U+2800-28FF;
+}
+
+@font-face {
+  font-family: 'Ioskeley Mono SemiCondensed';
+  src: url('../assets/fonts/IoskeleyMono-SemiCondensedBoldItalic-latin.woff2') format('woff2');
+  font-weight: 700;
+  font-style: italic;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2139, U+2190-21FF, U+2212, U+2215, U+2588, U+2630, U+26A0, U+FEFF, U+FFFD;
 }

@@ -37,7 +37,7 @@
             color: var(--cm-text);
             font-family: var(--font-mono);
             background-color: var(--cm-base);
-            background-image: url("/images/gate_mocha.jpg");
+            background-image: url("/images/gate_mocha.webp");
             background-position: 50%;
             background-attachment: fixed;
           }

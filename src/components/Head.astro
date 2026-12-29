@@ -1,5 +1,7 @@
 ---
 import { themeConfig } from 'virtual:srplife/config';
+import fontRegularLatin from '../assets/fonts/IoskeleyMono-SemiCondensed-latin.woff2';
+import fontBoldLatin from '../assets/fonts/IoskeleyMono-SemiCondensedBold-latin.woff2';
 import '../styles/main.css';
 
 interface Props {
@@ -49,6 +51,8 @@ const twitterHandle = themeConfig.social.twitter
 <title>{pageTitle}</title>
 {metaDescription && <meta name="description" content={metaDescription} data-pagefind-meta="summary[content]" />}
 <meta name="theme-color" content="#CBA6F7" />
+<link rel="preload" href={fontRegularLatin} as="font" type="font/woff2" crossorigin />
+<link rel="preload" href={fontBoldLatin} as="font" type="font/woff2" crossorigin />
 <link rel="canonical" href={resolvedUrl} />
 
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
