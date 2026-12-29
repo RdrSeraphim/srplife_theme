@@ -4,6 +4,12 @@ All notable changes to this project will be documented in this file.
 
 This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [6.0.1](https://github.com/RdrSeraphim/srplife_theme/compare/v6.0.0..v6.0.1) - 2026-12-29
+
+### 🔧 Fixes
+
+- Allow for specifying content directories, ignore exampleSite on npm install ([a2bdc53](https://github.com/RdrSeraphim/srplife_theme/commit/a2bdc534720c7a9b95c1300797a3df36f6a8260b))
+
 ## [6.0.0](https://github.com/RdrSeraphim/srplife_theme/compare/v5.0.1..v6.0.0) - 2026-12-29
 
 ### 🚀 Features
