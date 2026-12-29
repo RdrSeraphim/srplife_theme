@@ -12,5 +12,5 @@ const iconClass = pack === 'simpleicons' ? `si si-${name}` : `icon-${name}`;
 ---
 
 {svg && (
-	<i class={`wm-btn wm-icon-btn ${iconClass}`} set:html={svg} />
+	<i class={`wm-btn wm-icon-btn ${iconClass}`} aria-hidden="true" set:html={svg} />
 )}

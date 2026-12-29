@@ -25,8 +25,8 @@ const { tagName, tagSlug, posts, currentPage, totalPages, prevUrl, nextUrl } = A
 
 		<main class="post-column h-feed">
 			<WmWindow title={`~/t/${tagSlug}`} style="min-height: 80vh;">
-				{posts.map((post) => (
-					<PostCard post={post} />
+				{posts.map((post, index) => (
+					<PostCard post={post} eager={index < 3} />
 				))}
 				<Pagination
 					currentPage={currentPage}

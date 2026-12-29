@@ -84,8 +84,17 @@ export function filterPublished<T extends AnyEntry>(entries: T[]): T[] {
 	return entries.filter((entry) => !entry.data.draft);
 }
 
+function draftPriority(a: AnyEntry, b: AnyEntry): number {
+	return Number(b.data.draft) - Number(a.data.draft);
+}
+
 export function sortByDateDesc<T extends AnyEntry>(entries: T[]): T[] {
-	return [...entries].sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+	return [...entries].sort(
+		(a, b) =>
+			draftPriority(a, b) ||
+			b.data.date.getTime() - a.data.date.getTime() ||
+			a.data.title.localeCompare(b.data.title),
+	);
 }
 
 export function sortByDateAsc<T extends AnyEntry>(entries: T[]): T[] {
@@ -93,7 +102,9 @@ export function sortByDateAsc<T extends AnyEntry>(entries: T[]): T[] {
 }
 
 export function sortByTitleAsc<T extends AnyEntry>(entries: T[]): T[] {
-	return [...entries].sort((a, b) => a.data.title.localeCompare(b.data.title));
+	return [...entries].sort(
+		(a, b) => draftPriority(a, b) || a.data.title.localeCompare(b.data.title),
+	);
 }
 
 export interface SiteGitInfo {

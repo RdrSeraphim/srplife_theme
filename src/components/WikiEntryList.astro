@@ -13,9 +13,9 @@ const { entries } = Astro.props;
 		const firstCat = entry.data.category[0];
 		return (
 			<article class="wiki-list-item h-entry">
-				<a href={`/wiki/${entry.data.slug}/`} class="wiki-entry-title p-name u-url">
-					{entry.data.title}
-				</a>
+				<span class="wiki-entry-heading">
+					<a href={`/wiki/${entry.data.slug}/`} class="wiki-entry-title p-name u-url">{entry.data.title}</a>{entry.data.draft && <span class="draft-badge" data-pagefind-ignore>[draft]</span>}
+				</span>
 				<div class="wiki-entry-meta">
 					<time class="dt-updated" datetime={formatIsoDate(entry.data.lastmod, entry.data.lastmodRaw)}>
 						{formatDisplayDate(entry.data.lastmod, entry.data.lastmodRaw)}

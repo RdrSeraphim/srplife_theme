@@ -17,6 +17,7 @@ const giscus = themeConfig.giscus;
 				emitMetadata: giscus.emitMetadata,
 				inputPosition: giscus.inputPosition,
 				lang: giscus.lang,
+				loading: giscus.loading,
 			}}
 		>
 			(function () {
@@ -33,6 +34,7 @@ const giscus = themeConfig.giscus;
 				script.setAttribute('data-input-position', inputPosition || 'top');
 				script.setAttribute('data-theme', window.location.origin + '/css/giscus.css');
 				script.setAttribute('data-lang', lang || 'en');
+				script.setAttribute('data-loading', loading || 'lazy');
 				script.setAttribute('crossorigin', 'anonymous');
 				script.async = true;
 				document.getElementById('giscus-container')?.appendChild(script);

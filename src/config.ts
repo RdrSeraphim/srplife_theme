@@ -1,4 +1,4 @@
-import { z } from 'zod';
+import { z } from 'astro/zod';
 
 export const MenuItemSchema: z.ZodType<MenuItem> = z.lazy(() =>
 	z.object({
@@ -21,6 +21,7 @@ export const SocialLinkSchema = z.object({
 	pack: z.enum(['lucide', 'simpleicons']).default('lucide'),
 	url: z.string(),
 	order: z.number().default(0),
+	label: z.string().optional(),
 });
 
 export type SocialLink = z.infer<typeof SocialLinkSchema>;
@@ -77,17 +78,17 @@ export const ThemeConfigSchema = z.object({
 		.object({
 			pagerSize: z.number().int().positive().default(6),
 		})
-		.default({}),
+		.prefault({}),
 	menus: z
 		.object({
 			main: z.array(MenuItemSchema).default([]),
 		})
-		.default({}),
+		.prefault({}),
 	social: z
 		.object({
 			twitter: z.string().optional(),
 		})
-		.default({}),
+		.prefault({}),
 	socialLinks: z.record(z.string(), SocialLinkSchema).default({}),
 	indieweb: IndieWebSchema.optional(),
 	giscus: GiscusSchema.optional(),
@@ -96,7 +97,7 @@ export const ThemeConfigSchema = z.object({
 		.object({
 			enabled: z.boolean().default(true),
 		})
-		.default({}),
+		.prefault({}),
 });
 
 export type ThemeConfig = z.infer<typeof ThemeConfigSchema>;

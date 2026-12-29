@@ -4,22 +4,35 @@ import { themeConfig } from 'virtual:srplife/config';
 import WmWindow from './WmWindow.astro';
 import IconBtn from './IconBtn.astro';
 import { getSiteGitInfo, renderInlineMarkup } from '../utils/content.ts';
+import { optimizeLocalImage } from '../utils/images.ts';
 
 const wikiEntries = await getCollection('wiki');
 const bioHtml = renderInlineMarkup(themeConfig.bio, wikiEntries);
-const socialLinks = Object.values(themeConfig.socialLinks).sort((a, b) => a.order - b.order);
+const socialLinks = Object.entries(themeConfig.socialLinks).sort(([, a], [, b]) => a.order - b.order);
 const gitInfo = themeConfig.enableGitInfo ? getSiteGitInfo() : undefined;
-const profileImage = themeConfig.profileImage
-	? themeConfig.profileImage.startsWith('/') || themeConfig.profileImage.startsWith('http')
-		? themeConfig.profileImage
-		: `/${themeConfig.profileImage}`
-	: undefined;
+const profileImg = await optimizeLocalImage(themeConfig.profileImage, 'public', 600);
+const profileImageExternal =
+	themeConfig.profileImage && !profileImg
+		? themeConfig.profileImage.startsWith('/') || themeConfig.profileImage.startsWith('http')
+			? themeConfig.profileImage
+			: `/${themeConfig.profileImage}`
+		: undefined;
 ---
 
 <aside class="profile-column" data-pagefind-ignore>
 	<WmWindow title="~">
-		{profileImage ? (
-			<img src={profileImage} alt={themeConfig.title} class="profile-photo" />
+		{profileImg ? (
+			<img
+				src={profileImg.src}
+				width={profileImg.width || undefined}
+				height={profileImg.height || undefined}
+				alt={themeConfig.title}
+				class="profile-photo"
+				decoding="async"
+				{...(import.meta.env.DEV ? { 'data-image-component': 'true' } : {})}
+			/>
+		) : profileImageExternal ? (
+			<img src={profileImageExternal} alt={themeConfig.title} class="profile-photo" decoding="async" />
 		) : (
 			<div
 				class="profile-photo"
@@ -32,13 +45,13 @@ const profileImage = themeConfig.profileImage
 		<h2 class="profile-name">{themeConfig.title}</h2>
 		<div class="profile-bio" set:html={bioHtml} />
 
-		<ul class="profile-social">
-			{socialLinks.map((link) => (
-				<a href={link.url}>
+		<div class="profile-social">
+			{socialLinks.map(([key, link]) => (
+				<a href={link.url} aria-label={link.label || key.charAt(0).toUpperCase() + key.slice(1)}>
 					<IconBtn name={link.icon} pack={link.pack} />
 				</a>
 			))}
-		</ul>
+		</div>
 
 		{gitInfo && (
 			<div class="profile-git-info">

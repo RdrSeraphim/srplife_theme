@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import type { AstroIntegration } from 'astro';
+import { unified } from '@astrojs/markdown-remark';
 import remarkDirective from 'remark-directive';
 import { ThemeConfigSchema, type ThemeConfigInput } from './config.ts';
 import {
@@ -100,6 +101,17 @@ export function srplifeTheme(userConfig: ThemeConfigInput): AstroIntegration {
 					site: config.baseURL,
 					compressHTML: true,
 					markdown: {
+						processor: unified({
+							remarkPlugins: [
+								remarkDirective,
+								[remarkSrplife, { wikiDir }],
+								remarkTextExtras,
+							],
+							rehypePlugins: [
+								rehypeSrplifeImages,
+								rehypeSrplifeFootnotes,
+							],
+						}),
 						shikiConfig: {
 							theme: 'catppuccin-mocha',
 							wrap: false,
@@ -111,15 +123,6 @@ export function srplifeTheme(userConfig: ThemeConfigInput): AstroIntegration {
 								},
 							],
 						},
-						remarkPlugins: [
-							remarkDirective,
-							[remarkSrplife, { wikiDir }],
-							remarkTextExtras,
-						],
-						rehypePlugins: [
-							rehypeSrplifeImages,
-							rehypeSrplifeFootnotes,
-						],
 					},
 					vite: {
 						plugins: [vitePlugin],

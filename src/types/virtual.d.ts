@@ -1,6 +1,5 @@
 declare module 'virtual:srplife/config' {
-	import type { ThemeConfig } from '../config.ts';
-	export const themeConfig: ThemeConfig;
+	export const themeConfig: import('../config.ts').ThemeConfig;
 	export const siteRoot: string;
 	export const outDir: string;
 	export const contentDir: string;

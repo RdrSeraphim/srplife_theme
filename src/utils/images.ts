@@ -142,6 +142,15 @@ export async function optimizeContentHtml(html: string, dirPath: string): Promis
 					newAttrs += ` height="${optimized.height}"`;
 				}
 			}
+			if (!/\bloading=/i.test(newAttrs)) {
+				newAttrs += ' loading="lazy"';
+			}
+			if (!/\bdecoding=/i.test(newAttrs)) {
+				newAttrs += ' decoding="async"';
+			}
+			if (import.meta.env.DEV && !/\bdata-image-component\b/i.test(newAttrs)) {
+				newAttrs += ' data-image-component="true"';
+			}
 
 			const isSelfClosing = attrs.trimEnd().endsWith('/');
 			const rebuilt = `<img${newAttrs}${isSelfClosing && !newAttrs.trimEnd().endsWith('/') ? ' /' : ''}>`;

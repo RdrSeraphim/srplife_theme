@@ -43,7 +43,7 @@ const optimizedHtml = await optimizeContentHtml(entry.rendered?.html ?? '', entr
 					))}
 
 					<header class="wiki-entry-header">
-						<h1 class="post-title p-name">{entry.data.title}</h1>
+						<h1 class="post-title p-name">{entry.data.title}{entry.data.draft && <span class="draft-badge" data-pagefind-ignore>[draft]</span>}</h1>
 						<div class="post-meta" data-pagefind-ignore>
 							<time class="dt-published" datetime={formatIsoDate(entry.data.date, entry.data.dateRaw)}>
 								{formatDisplayDate(entry.data.date, entry.data.dateRaw)}

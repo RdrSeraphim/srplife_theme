@@ -71,6 +71,8 @@ const extraTags = post.data.t.slice(1);
 								width={cover.width || undefined}
 								height={cover.height || undefined}
 								alt={coverAlt}
+								decoding="async"
+								{...(import.meta.env.DEV ? { 'data-image-component': 'true' } : {})}
 							/>
 						</figure>
 					) : coverExternal ? (
@@ -80,7 +82,7 @@ const extraTags = post.data.t.slice(1);
 					) : null}
 
 					<div class="post-header-content">
-						<h1 class="post-title p-name">{post.data.title}</h1>
+						<h1 class="post-title p-name">{post.data.title}{post.data.draft && <span class="draft-badge" data-pagefind-ignore>[draft]</span>}</h1>
 						<section class="post-meta" data-pagefind-ignore>
 							<time class="post-date dt-published" datetime={formatIsoDate(post.data.date, post.data.dateRaw)}>
 								{formatDisplayDate(post.data.date, post.data.dateRaw)}

@@ -4,11 +4,12 @@ import { optimizeLocalImage } from '../utils/images.ts';
 
 interface Props {
 	post: PostEntry;
+	eager?: boolean;
 }
 
-const { post } = Astro.props;
+const { post, eager = false } = Astro.props;
 const permalink = `/${post.data.slug}/`;
-const cover = await optimizeLocalImage(post.data.cover, post.data.dirPath, 1200);
+const cover = await optimizeLocalImage(post.data.cover, post.data.dirPath, 600);
 const coverExternal =
 	post.data.cover && !cover
 		? post.data.cover.startsWith('http')
@@ -31,19 +32,27 @@ const extraTags = post.data.t.slice(1);
 				width={cover.width || undefined}
 				height={cover.height || undefined}
 				alt={coverAlt}
-				loading="lazy"
+				loading={eager ? 'eager' : 'lazy'}
+				decoding="async"
+				{...(import.meta.env.DEV ? { 'data-image-component': 'true' } : {})}
 			/>
 		</a>
 	) : coverExternal ? (
 		<a href={permalink} class="post-card-image-link">
-			<img class="post-feature-image" src={coverExternal} alt={coverAlt} loading="lazy" />
+			<img
+				class="post-feature-image"
+				src={coverExternal}
+				alt={coverAlt}
+				loading={eager ? 'eager' : 'lazy'}
+				decoding="async"
+			/>
 		</a>
 	) : null}
 
 	<div class="post-card-content">
 		<header>
 			<h2 class="post-title p-name">
-				<a href={permalink} class="u-url">{post.data.title}</a>
+				<a href={permalink} class="u-url">{post.data.title}</a>{post.data.draft && <span class="draft-badge" data-pagefind-ignore>[draft]</span>}
 			</h2>
 			<div class="post-meta">
 				<time class="dt-published" datetime={formatIsoDate(post.data.date, post.data.dateRaw)}>

@@ -24,8 +24,8 @@ const { posts, currentPage, totalPages, prevUrl, nextUrl } = Astro.props;
 
 		<main class="post-column h-feed">
 			<WmWindow title="~/content/posts" style="min-height: 80vh;">
-				{posts.map((post) => (
-					<PostCard post={post} />
+				{posts.map((post, index) => (
+					<PostCard post={post} eager={index < 3} />
 				))}
 				<Pagination
 					currentPage={currentPage}

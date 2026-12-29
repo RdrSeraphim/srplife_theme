@@ -90,6 +90,22 @@ function buildAbbvHtml(text: string, description: string): string {
 	return `<span class="wiki-ref" tabindex="0">${display}<span class="wiki-ref-tooltip"><span class="wiki-ref-summary">${summary}</span></span></span>`;
 }
 
+function markLazyGalleryImage(img: any): any {
+	const existingData = img.data ?? {};
+	const existingHProps = existingData.hProperties ?? {};
+	return {
+		...img,
+		data: {
+			...existingData,
+			hProperties: {
+				...existingHProps,
+				loading: existingHProps.loading ?? 'lazy',
+				decoding: existingHProps.decoding ?? 'async',
+			},
+		},
+	};
+}
+
 function buildGalleryHtml(node: any): any {
 	const attrs = node.attributes || {};
 	const caption: string = typeof attrs.caption === 'string' ? attrs.caption : '';
@@ -119,7 +135,7 @@ function buildGalleryHtml(node: any): any {
 								style: 'flex: 1 1 0%;',
 							},
 						},
-						children: [img],
+						children: [markLazyGalleryImage(img)],
 					})),
 				});
 			}
@@ -140,7 +156,7 @@ function buildGalleryHtml(node: any): any {
 								style: 'flex: 1 1 0%;',
 							},
 						},
-						children: [child],
+						children: [markLazyGalleryImage(child)],
 					},
 				],
 			});
@@ -265,7 +281,7 @@ export function remarkSrplife(options: RemarkSrplifeOptions) {
 							: '';
 						parent.children[index] = {
 							type: 'html',
-							value: `<figure class="kg-card kg-embed-card${caption ? ' kg-card-hascaption' : ''}"><iframe width="200" height="150" src="${escapeHtml(src)}" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen title="YouTube video"></iframe>${captionHtml}</figure>`,
+							value: `<figure class="kg-card kg-embed-card${caption ? ' kg-card-hascaption' : ''}"><iframe width="200" height="150" src="${escapeHtml(src)}" style="border: 0;" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen title="YouTube video"></iframe>${captionHtml}</figure>`,
 						};
 						return;
 					}
@@ -284,7 +300,7 @@ export function remarkSrplife(options: RemarkSrplifeOptions) {
 							: '';
 						parent.children[index] = {
 							type: 'html',
-							value: `<figure class="kg-card kg-image-card${caption ? ' kg-card-hascaption' : ''}"><img src="${escapeHtml(src)}" class="kg-image"${width}${height}${altAttr} loading="lazy" />${captionHtml}</figure>`,
+							value: `<figure class="kg-card kg-image-card${caption ? ' kg-card-hascaption' : ''}"><img src="${escapeHtml(src)}" class="kg-image"${width}${height}${altAttr} loading="lazy" decoding="async" />${captionHtml}</figure>`,
 						};
 						return;
 					}

@@ -58,6 +58,7 @@ function buildImageFigure(imgNode: any): any {
 		...props,
 		className: ['kg-image'],
 		loading: props.loading ?? 'lazy',
+		decoding: props.decoding ?? 'async',
 	};
 	if (title) {
 		nextProps.alt = title;
